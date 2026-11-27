@@ -1,0 +1,90 @@
+import { Zap, WifiOff, BatteryCharging, Sparkles, Layers, Award, Droplets } from "lucide-react";
+
+export default function SpecsGrid() {
+  const specs = [
+    {
+      icon: BatteryCharging,
+      title: "14-Hour Battery Life",
+      desc: "High-density lithium cell powers through two full dinner & late-night shifts on a single charge. Overnight multi-dock charging.",
+      badge: "Commercial Grade",
+    },
+    {
+      icon: WifiOff,
+      title: "Zero Wi-Fi & Zero App",
+      desc: "No router dropouts, no network congestion, and no customer QR app to download. Pure optical & gravity-tilt physics.",
+      badge: "Zero Network Setup",
+    },
+    {
+      icon: Droplets,
+      title: "Spill & Drop Resistant",
+      desc: "Turned solid wood cap and sealed acrylic housing withstand beer spills, soda splashes, and accidental table knocks.",
+      badge: "IP54 Certified",
+    },
+    {
+      icon: Sparkles,
+      title: "Custom Venue Laser Engraving",
+      desc: "Each lamp is precision laser-engraved with your café or pub logo and table number on the center milky diffuser.",
+      badge: "Bespoke Branding",
+    },
+    {
+      icon: Layers,
+      title: "Channapatna Woodcraft Heritage",
+      desc: "Lathe-turned in Karnataka by master artisans, blending centuries of regional woodturning with state-of-the-art sensors.",
+      badge: "Made in Karnataka",
+    },
+    {
+      icon: Zap,
+      title: "Instant 360° Floor Visibility",
+      desc: "When tilted, the crimson beacon casts a clear signal visible up to 40 meters across crowded indoor halls and outdoor garden terraces.",
+      badge: "Ultra-Bright LED",
+    },
+  ];
+
+  return (
+    <section id="specs" className="py-24 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-nowave-brass/10 border border-nowave-brass/30 text-nowave-brass text-xs font-semibold tracking-wider uppercase mb-4">
+            <Award className="w-3.5 h-3.5" />
+            <span>Industrial Design & Engineering</span>
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-serif font-bold text-nowave-parchment tracking-tight">
+            Engineered For The Harshest Hospitality Floors
+          </h2>
+          <p className="mt-4 text-base sm:text-lg text-nowave-parchmentMuted">
+            Designed and assembled in Bengaluru. Built to delight guests, streamline waitstaff, and withstand thousands of nightly table shifts.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {specs.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={idx}
+                className="glass-panel glass-panel-hover rounded-2xl p-7 flex flex-col justify-between border border-nowave-border/80 group"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-12 h-12 rounded-xl bg-nowave-brass/10 border border-nowave-brass/20 flex items-center justify-center text-nowave-brass group-hover:bg-nowave-brass group-hover:text-black transition-all">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-nowave-brass bg-nowave-brass/10 px-2.5 py-1 rounded-md border border-nowave-brass/20">
+                      {item.badge}
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-serif font-bold text-nowave-parchment mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-nowave-parchmentMuted leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

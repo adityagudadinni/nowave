@@ -1,0 +1,458 @@
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import { Send, CheckCircle2, AlertCircle, MapPin, ShieldCheck, MessageCircle, Mail } from "lucide-react";
+import confetti from "canvas-confetti";
+import { WHATSAPP_NUMBER, getWhatsAppLink } from "./FloatingWhatsApp";
+import { OFFICIAL_EMAIL } from "./Footer";
+
+export default function TrialBookingForm() {
+  const [formData, setFormData] = useState({
+    venueName: "",
+    contactName: "",
+    role: "Owner",
+    phone: "",
+    email: "",
+    area: "Indiranagar",
+    tablesCount: 20,
+    ambientColor: "Warm Candlelight",
+    notes: "",
+    // Honeypot
+    companyUrl: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+  const [successData, setSuccessData] = useState<{ bookingId: string; message: string } | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
+  
+  // Timing check: capture component mount timestamp
+  const mountTimeRef = useRef<number>(Date.now());
+
+  useEffect(() => {
+    mountTimeRef.current = Date.now();
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setErrorMessage(null);
+    setFieldErrors({});
+
+    const formFillDuration = Date.now() - mountTimeRef.current;
+
+    try {
+      const response = await fetch("/api/trial-booking", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...formData,
+          tablesCount: Number(formData.tablesCount),
+          formFillDuration,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        if (response.status === 422 && data.details) {
+          setFieldErrors(data.details);
+          setErrorMessage("Please correct the highlighted fields.");
+        } else {
+          setErrorMessage(data.error || "Failed to submit booking. Please try again.");
+        }
+        setLoading(false);
+        return;
+      }
+
+      // Success
+      setSuccessData(data);
+      setLoading(false);
+
+      // Trigger celebratory confetti effect
+      try {
+        confetti({
+          particleCount: 80,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ["#C59B43", "#DC2626", "#FAF7F2"],
+        });
+      } catch {
+        // Safe fallback
+      }
+    } catch {
+      setErrorMessage("Network error. Please verify your connection or WhatsApp us directly.");
+      setLoading(false);
+    }
+  };
+
+  // Pre-filled WhatsApp message with submitted venue details
+  const getSubmittedWhatsAppLink = () => {
+    const text = `Hi NoWave team! I just booked a Free 2–4 Day Trial for ${formData.venueName || "my venue"}.
+- Contact: ${formData.contactName} (${formData.role})
+- Area: ${formData.area}
+- Tables: ${formData.tablesCount} tables
+- Ambient Vibe: ${formData.ambientColor}
+- Ref ID: ${successData?.bookingId || "New Booking"}
+
+Please confirm dispatch dates!`;
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  };
+
+  // Pre-filled Email fallback link to nowave07.in@gmail.com
+  const getSubmittedEmailLink = () => {
+    const subject = `NoWave Trial Booking: ${formData.venueName} (Ref: ${successData?.bookingId || "Booking"})`;
+    const body = `Hi NoWave Hospitality Team,
+
+I have submitted a request for the Free 2–4 Day Venue Trial.
+
+Details:
+• Venue: ${formData.venueName}
+• Contact Person: ${formData.contactName} (${formData.role})
+• Phone: +91 ${formData.phone}
+• Area: ${formData.area}
+• Number of Tables: ${formData.tablesCount}
+• Preferred Ambient Glow: ${formData.ambientColor}
+• Notes: ${formData.notes || "None"}
+• Booking Ref ID: ${successData?.bookingId || "N/A"}
+
+Looking forward to hearing from you.`;
+    return `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  return (
+    <section id="trial" className="py-24 relative overflow-hidden">
+      {/* Background ambient accents */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-nowave-brass/5 rounded-full blur-[140px] pointer-events-none" />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold tracking-wider uppercase mb-4">
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span>Zero-Risk Venue Pilot</span>
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-serif font-bold text-nowave-parchment tracking-tight">
+            Claim Your Free 2–4 Day Venue Trial
+          </h2>
+          <p className="mt-4 text-base sm:text-lg text-nowave-parchmentMuted max-w-2xl mx-auto">
+            Experience the difference in your own café, bar, or restaurant in Bengaluru. We courier 10–20 customized wooden demo lamps, place them on your tables, and let your guests test them for a weekend.
+          </p>
+
+          {/* Direct WhatsApp Quick-Booking Button */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href={getWhatsAppLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#25D366]/15 hover:bg-[#25D366]/25 text-[#25D366] border border-[#25D366]/40 text-sm font-semibold transition-all shadow-md active:scale-95"
+            >
+              <MessageCircle className="w-4 h-4 fill-[#25D366] text-black" />
+              <span>Book via WhatsApp (+91 9008103547)</span>
+            </a>
+
+            <a
+              href={`mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent("Inquiry regarding Free 2–4 Day Trial for Café")}`}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/5 hover:bg-white/10 text-nowave-parchment border border-white/10 text-xs font-medium transition-all"
+            >
+              <Mail className="w-3.5 h-3.5 text-nowave-brass" />
+              <span>Email: {OFFICIAL_EMAIL}</span>
+            </a>
+          </div>
+        </div>
+
+        <div className="glass-panel rounded-3xl p-6 sm:p-12 border border-nowave-brass/30 shadow-2xl relative">
+          {successData ? (
+            <div className="text-center py-10 space-y-6">
+              <div className="w-20 h-20 mx-auto rounded-full bg-nowave-brass/20 border-2 border-nowave-brass flex items-center justify-center text-nowave-brass shadow-glowBrass animate-bounce">
+                <CheckCircle2 className="w-10 h-10" />
+              </div>
+
+              <div className="space-y-2">
+                <h3 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                  Trial Request Confirmed!
+                </h3>
+                <p className="text-sm text-nowave-parchmentMuted max-w-lg mx-auto">
+                  {successData.message}
+                </p>
+                <div className="inline-block bg-[#161616] px-4 py-2 rounded-xl border border-nowave-border text-xs text-nowave-brass font-mono">
+                  Booking Reference ID: {successData.bookingId}
+                </div>
+              </div>
+
+              {/* Automated WhatsApp & Email Fallback */}
+              <div className="pt-6 border-t border-nowave-border/80 flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a
+                  href={getSubmittedWhatsAppLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-black font-bold text-sm transition-all shadow-[0_10px_20px_rgba(37,211,102,0.3)] active:scale-95"
+                >
+                  <MessageCircle className="w-4 h-4 fill-black text-[#25D366]" />
+                  <span>Send Details on WhatsApp (+91 9008103547)</span>
+                </a>
+
+                <a
+                  href={getSubmittedEmailLink()}
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/15 text-white font-semibold text-xs border border-white/15 transition-all"
+                >
+                  <Mail className="w-4 h-4 text-nowave-brass" />
+                  <span>Email Confirmation Fallback</span>
+                </a>
+
+                <button
+                  onClick={() => {
+                    setSuccessData(null);
+                    setFormData({
+                      venueName: "",
+                      contactName: "",
+                      role: "Owner",
+                      phone: "",
+                      email: "",
+                      area: "Indiranagar",
+                      tablesCount: 20,
+                      ambientColor: "Warm Candlelight",
+                      notes: "",
+                      companyUrl: "",
+                    });
+                  }}
+                  className="text-xs text-nowave-parchmentMuted hover:text-white underline underline-offset-4"
+                >
+                  Submit another venue
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {errorMessage && (
+                <div className="p-4 rounded-xl bg-red-950/40 border border-red-500/50 text-red-200 text-sm flex items-center gap-3">
+                  <AlertCircle className="w-5 h-5 text-red-400 shrink-0" />
+                  <span>{errorMessage}</span>
+                </div>
+              )}
+
+              {/* Honeypot hidden input */}
+              <input
+                type="text"
+                name="companyUrl"
+                tabIndex={-1}
+                autoComplete="off"
+                value={formData.companyUrl}
+                onChange={(e) => setFormData({ ...formData, companyUrl: e.target.value })}
+                className="hidden opacity-0 pointer-events-none absolute -left-[9999px]"
+              />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {/* Venue Name */}
+                <div className="space-y-1.5">
+                  <label className="text-xs uppercase tracking-wider text-nowave-parchment font-medium">
+                    Café / Restaurant / Bar Name <span className="text-nowave-crimson">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Maverick & Farmer Coffee"
+                    value={formData.venueName}
+                    onChange={(e) => setFormData({ ...formData, venueName: e.target.value })}
+                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
+                  />
+                  {fieldErrors.venueName && (
+                    <p className="text-xs text-red-400">{fieldErrors.venueName[0]}</p>
+                  )}
+                </div>
+
+                {/* Contact Person Name */}
+                <div className="space-y-1.5">
+                  <label className="text-xs uppercase tracking-wider text-nowave-parchment font-medium">
+                    Your Name <span className="text-nowave-crimson">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Arjun Menon"
+                    value={formData.contactName}
+                    onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
+                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
+                  />
+                  {fieldErrors.contactName && (
+                    <p className="text-xs text-red-400">{fieldErrors.contactName[0]}</p>
+                  )}
+                </div>
+
+                {/* Role */}
+                <div className="space-y-1.5">
+                  <label className="text-xs uppercase tracking-wider text-nowave-parchment font-medium">
+                    Your Role in the Venue
+                  </label>
+                  <select
+                    value={formData.role}
+                    onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
+                  >
+                    <option value="Owner">Founder / Owner</option>
+                    <option value="General Manager">General Manager (GM)</option>
+                    <option value="Operations Manager">Operations Manager</option>
+                    <option value="Head of Hospitality">Head of Hospitality</option>
+                    <option value="Other">Other Executive</option>
+                  </select>
+                </div>
+
+                {/* Phone Number (10 digit Indian Mobile) */}
+                <div className="space-y-1.5">
+                  <label className="text-xs uppercase tracking-wider text-nowave-parchment font-medium flex items-center justify-between">
+                    <span>Phone Number (WhatsApp) <span className="text-nowave-crimson">*</span></span>
+                    <span className="text-[10px] text-nowave-parchmentMuted">10 digits without +91</span>
+                  </label>
+                  <div className="relative">
+                    <span className="absolute left-3.5 top-3 text-xs text-nowave-parchmentMuted font-mono">
+                      +91
+                    </span>
+                    <input
+                      type="tel"
+                      required
+                      maxLength={10}
+                      placeholder="9876543210"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, "") })}
+                      className="w-full bg-[#181818] border border-nowave-border rounded-xl pl-12 pr-4 py-3 text-sm text-nowave-parchment font-mono focus:border-nowave-brass focus:outline-none transition-colors"
+                    />
+                  </div>
+                  {fieldErrors.phone && (
+                    <p className="text-xs text-red-400">{fieldErrors.phone[0]}</p>
+                  )}
+                </div>
+
+                {/* Bengaluru Area */}
+                <div className="space-y-1.5">
+                  <label className="text-xs uppercase tracking-wider text-nowave-parchment font-medium flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-nowave-brass" />
+                    <span>Bengaluru Locality <span className="text-nowave-crimson">*</span></span>
+                  </label>
+                  <select
+                    value={formData.area}
+                    onChange={(e) => setFormData({ ...formData, area: e.target.value })}
+                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
+                  >
+                    <option value="Indiranagar">Indiranagar (100ft / 12th Main)</option>
+                    <option value="Koramangala">Koramangala (Blocks 3, 4, 5, 6)</option>
+                    <option value="HSR Layout">HSR Layout (Sectors 1–7)</option>
+                    <option value="Lavelle Road / Church Street">Lavelle Road / Church Street / MG Road</option>
+                    <option value="Whitefield">Whitefield / ITPL Area</option>
+                    <option value="Jayanagar / JP Nagar">Jayanagar / JP Nagar</option>
+                    <option value="Sarjapur Road / Bellandur">Sarjapur Road / Bellandur</option>
+                    <option value="Sadashivanagar / Malleshwaram">Sadashivanagar / Malleshwaram</option>
+                    <option value="Other Bengaluru Area">Other Bengaluru Area</option>
+                  </select>
+                </div>
+
+                {/* Number of Tables */}
+                <div className="space-y-1.5">
+                  <label className="text-xs uppercase tracking-wider text-nowave-parchment font-medium flex items-center justify-between">
+                    <span>Number of Tables for Pilot <span className="text-nowave-crimson">*</span></span>
+                    <span className="text-nowave-brass text-xs font-bold">{formData.tablesCount} Tables</span>
+                  </label>
+                  <input
+                    type="number"
+                    min={3}
+                    max={200}
+                    value={formData.tablesCount}
+                    onChange={(e) => setFormData({ ...formData, tablesCount: Number(e.target.value) })}
+                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
+                  />
+                  {fieldErrors.tablesCount && (
+                    <p className="text-xs text-red-400">{fieldErrors.tablesCount[0]}</p>
+                  )}
+                </div>
+              </div>
+
+              {/* Optional Email & Notes */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="space-y-1.5">
+                  <label className="text-xs uppercase tracking-wider text-nowave-parchmentMuted font-medium">
+                    Email Address (Optional)
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="manager@venue.com"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
+                  />
+                  {fieldErrors.email && (
+                    <p className="text-xs text-red-400">{fieldErrors.email[0]}</p>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-xs uppercase tracking-wider text-nowave-parchmentMuted font-medium">
+                    Preferred Ambient Color for Venue
+                  </label>
+                  <select
+                    value={formData.ambientColor}
+                    onChange={(e) => setFormData({ ...formData, ambientColor: e.target.value })}
+                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
+                  >
+                    <option value="Warm Candlelight">Warm Candlelight (2200K Cozy)</option>
+                    <option value="Golden Amber">Golden Amber (Pub / Brewery vibe)</option>
+                    <option value="Ocean Bistro">Ocean Bistro (Cool modern)</option>
+                    <option value="Botanical Emerald">Botanical Emerald (Garden café)</option>
+                    <option value="Custom Hex / Logo Match">Custom Hex / Logo Match</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Special Requests */}
+              <div className="space-y-1.5">
+                <label className="text-xs uppercase tracking-wider text-nowave-parchmentMuted font-medium">
+                  Special Notes or Best Days for Pilot (e.g. Friday–Sunday dinner peak)
+                </label>
+                <textarea
+                  rows={2}
+                  maxLength={400}
+                  placeholder="e.g. Want to test on our rooftop deck during Saturday sundowner shift."
+                  value={formData.notes}
+                  onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                  className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors resize-none"
+                />
+              </div>
+
+              {/* Submit CTA */}
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-nowave-brass via-[#d4a84d] to-nowave-brass text-black font-bold text-base tracking-wide shadow-glowBrass hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              >
+                {loading ? (
+                  <span>Securing Your Pilot Booking...</span>
+                ) : (
+                  <>
+                    <span>Confirm Free 2–4 Day Venue Pilot</span>
+                    <Send className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+
+              <div className="text-center text-xs text-nowave-parchmentMuted/70 flex flex-wrap items-center justify-center gap-4 pt-2">
+                <span className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-nowave-brass" />
+                  100% Free Trial
+                </span>
+                <span>•</span>
+                <span className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-nowave-brass" />
+                  Free delivery &amp; pickup in Bengaluru
+                </span>
+                <span>•</span>
+                <span className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-nowave-brass" />
+                  Staff trained in 60 seconds
+                </span>
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

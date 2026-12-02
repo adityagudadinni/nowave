@@ -217,7 +217,7 @@ Looking forward to hearing from you.`;
                       companyUrl: "",
                     });
                   }}
-                  className="text-xs text-nowave-parchmentMuted hover:text-white underline underline-offset-4"
+                  className="inline-flex items-center justify-center min-h-[40px] px-3 py-2 text-xs text-nowave-parchmentMuted hover:text-white underline underline-offset-4"
                 >
                   Submit another venue
                 </button>
@@ -255,7 +255,7 @@ Looking forward to hearing from you.`;
                     placeholder="e.g. Maverick & Farmer Coffee"
                     value={formData.venueName}
                     onChange={(e) => setFormData({ ...formData, venueName: e.target.value })}
-                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
+                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
                   />
                   {fieldErrors.venueName && (
                     <p className="text-xs text-red-400">{fieldErrors.venueName[0]}</p>
@@ -273,7 +273,7 @@ Looking forward to hearing from you.`;
                     placeholder="e.g. Arjun Menon"
                     value={formData.contactName}
                     onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
-                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
+                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
                   />
                   {fieldErrors.contactName && (
                     <p className="text-xs text-red-400">{fieldErrors.contactName[0]}</p>
@@ -288,7 +288,7 @@ Looking forward to hearing from you.`;
                   <select
                     value={formData.role}
                     onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
+                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
                   >
                     <option value="Owner">Founder / Owner</option>
                     <option value="General Manager">General Manager (GM)</option>
@@ -300,12 +300,12 @@ Looking forward to hearing from you.`;
 
                 {/* Phone Number (10 digit Indian Mobile) */}
                 <div className="space-y-1.5">
-                  <label className="text-xs uppercase tracking-wider text-nowave-parchment font-medium flex items-center justify-between">
+                  <label className="text-xs uppercase tracking-wider text-nowave-parchment font-medium flex items-center justify-between gap-2">
                     <span>Phone Number (WhatsApp) <span className="text-nowave-crimson">*</span></span>
-                    <span className="text-[10px] text-nowave-parchmentMuted">10 digits without +91</span>
+                    <span className="text-[10px] text-nowave-parchmentMuted shrink-0">10 digits without +91</span>
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-3 text-xs text-nowave-parchmentMuted font-mono">
+                    <span className="absolute inset-y-0 left-3.5 flex items-center text-xs text-nowave-parchmentMuted font-mono pointer-events-none">
                       +91
                     </span>
                     <input
@@ -315,7 +315,7 @@ Looking forward to hearing from you.`;
                       placeholder="9876543210"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, "") })}
-                      className="w-full bg-[#181818] border border-nowave-border rounded-xl pl-12 pr-4 py-3 text-sm text-nowave-parchment font-mono focus:border-nowave-brass focus:outline-none transition-colors"
+                      className="w-full bg-[#181818] border border-nowave-border rounded-xl pl-12 pr-4 py-3 min-h-[44px] text-base sm:text-sm text-nowave-parchment font-mono focus:border-nowave-brass focus:outline-none transition-colors"
                     />
                   </div>
                   {fieldErrors.phone && (
@@ -332,7 +332,7 @@ Looking forward to hearing from you.`;
                   <select
                     value={formData.area}
                     onChange={(e) => setFormData({ ...formData, area: e.target.value })}
-                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
+                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
                   >
                     <option value="Indiranagar">Indiranagar (100ft / 12th Main)</option>
                     <option value="Koramangala">Koramangala (Blocks 3, 4, 5, 6)</option>
@@ -348,9 +348,9 @@ Looking forward to hearing from you.`;
 
                 {/* Number of Tables */}
                 <div className="space-y-1.5">
-                  <label className="text-xs uppercase tracking-wider text-nowave-parchment font-medium flex items-center justify-between">
+                  <label className="text-xs uppercase tracking-wider text-nowave-parchment font-medium flex items-center justify-between gap-2">
                     <span>Number of Tables for Pilot <span className="text-nowave-crimson">*</span></span>
-                    <span className="text-nowave-brass text-xs font-bold">{formData.tablesCount} Tables</span>
+                    <span className="text-nowave-brass text-xs font-bold shrink-0">{formData.tablesCount} Tables</span>
                   </label>
                   <input
                     type="number"
@@ -358,7 +358,7 @@ Looking forward to hearing from you.`;
                     max={200}
                     value={formData.tablesCount}
                     onChange={(e) => setFormData({ ...formData, tablesCount: Number(e.target.value) })}
-                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
+                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
                   />
                   {fieldErrors.tablesCount && (
                     <p className="text-xs text-red-400">{fieldErrors.tablesCount[0]}</p>
@@ -377,7 +377,7 @@ Looking forward to hearing from you.`;
                     placeholder="manager@venue.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
+                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
                   />
                   {fieldErrors.email && (
                     <p className="text-xs text-red-400">{fieldErrors.email[0]}</p>
@@ -391,7 +391,7 @@ Looking forward to hearing from you.`;
                   <select
                     value={formData.ambientColor}
                     onChange={(e) => setFormData({ ...formData, ambientColor: e.target.value })}
-                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
+                    className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
                   >
                     <option value="Warm Candlelight">Warm Candlelight (2200K Cozy)</option>
                     <option value="Golden Amber">Golden Amber (Pub / Brewery vibe)</option>
@@ -413,7 +413,7 @@ Looking forward to hearing from you.`;
                   placeholder="e.g. Want to test on our rooftop deck during Saturday sundowner shift."
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors resize-none"
+                  className="w-full bg-[#181818] border border-nowave-border rounded-xl px-4 py-3 text-base sm:text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors resize-none"
                 />
               </div>
 

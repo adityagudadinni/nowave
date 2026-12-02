@@ -87,7 +87,7 @@ export default function LampSimulator({ initialVenueName = "YOUR CAFÉ LOGO" }: 
                     setSelectedColor(c);
                     if (isTilted) setIsTilted(false);
                   }}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-xs font-medium transition-all min-h-[38px] active:scale-95 ${
+                  className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-xs font-medium transition-all min-h-[40px] active:scale-95 ${
                     selectedColor.name === c.name
                       ? "border-nowave-brass bg-nowave-brass/15 text-white shadow-sm"
                       : "border-nowave-border bg-black/40 text-nowave-parchmentMuted hover:border-white/20"
@@ -127,7 +127,7 @@ export default function LampSimulator({ initialVenueName = "YOUR CAFÉ LOGO" }: 
                 isTilted ? "bg-nowave-crimson animate-ping" : "bg-emerald-400"
               }`}
             />
-            <span className="truncate">
+            <span className="leading-snug min-w-0">
               {isTilted
                 ? "Floor Alert: Crimson Beacon Active (Staff Silently Notified)"
                 : `Normal State: ${selectedColor.name} Ambient Glow`}
@@ -161,8 +161,8 @@ export default function LampSimulator({ initialVenueName = "YOUR CAFÉ LOGO" }: 
               <div className="w-40 sm:w-48 h-3 sm:h-3.5 rounded-t-lg bg-gradient-to-r from-[#3e2415] via-[#8d5832] to-[#361e10] border-t border-[#b87c4e]/40 shadow-[inset_0_2px_4px_rgba(255,255,255,0.15)] flex items-center justify-center">
                 <div className="w-full h-0.5 bg-[#201007]/80" />
               </div>
-              <div className="w-42 sm:w-50 h-2.5 sm:h-3 bg-gradient-to-r from-[#381f11] via-[#7d4c2a] to-[#30190d] border-y border-[#1e0e06] shadow-[inset_0_1px_3px_rgba(0,0,0,0.5)]" />
-              <div className="w-44 sm:w-52 h-8 sm:h-10 bg-gradient-to-r from-[#341b0d] via-[#85522d] via-[#945e34] to-[#30180c] relative flex items-center justify-center shadow-[inset_0_2px_4px_rgba(255,255,255,0.12),inset_0_-3px_5px_rgba(0,0,0,0.6)]">
+              <div className="w-[168px] sm:w-[200px] h-2.5 sm:h-3 bg-gradient-to-r from-[#381f11] via-[#7d4c2a] to-[#30190d] border-y border-[#1e0e06] shadow-[inset_0_1px_3px_rgba(0,0,0,0.5)]" />
+              <div className="w-44 sm:w-52 h-8 sm:h-10 bg-gradient-to-r from-[#341b0d] via-[#8f5931] to-[#30180c] relative flex items-center justify-center shadow-[inset_0_2px_4px_rgba(255,255,255,0.12),inset_0_-3px_5px_rgba(0,0,0,0.6)]">
                 <div className="absolute inset-0 opacity-20 pointer-events-none bg-[repeating-linear-gradient(0deg,transparent,transparent_2px,#160b05_3px,transparent_4px)]" />
                 <span
                   className="font-serif tracking-[0.22em] text-xs sm:text-[15px] font-black uppercase select-none relative z-10"
@@ -228,7 +228,7 @@ export default function LampSimulator({ initialVenueName = "YOUR CAFÉ LOGO" }: 
             <div className="w-44 sm:w-52 relative flex flex-col items-center filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.8)]">
               <div className="w-36 sm:w-44 h-1 sm:h-1.5 bg-[#241107] shadow-inner" />
               <div className="w-40 sm:w-48 h-2.5 sm:h-3 rounded-t-md bg-gradient-to-r from-[#361d0f] via-[#7a4826] to-[#2c150a] border-b border-[#1a0c05] shadow-[0_-2px_4px_rgba(0,0,0,0.4)]" />
-              <div className="w-44 sm:w-52 h-8 sm:h-10 bg-gradient-to-r from-[#341b0d] via-[#85522d] via-[#945e34] to-[#30180c] relative flex items-center justify-center shadow-[inset_0_2px_4px_rgba(255,255,255,0.12),inset_0_-3px_5px_rgba(0,0,0,0.6)]">
+              <div className="w-44 sm:w-52 h-8 sm:h-10 bg-gradient-to-r from-[#341b0d] via-[#8f5931] to-[#30180c] relative flex items-center justify-center shadow-[inset_0_2px_4px_rgba(255,255,255,0.12),inset_0_-3px_5px_rgba(0,0,0,0.6)]">
                 <div className="absolute inset-0 opacity-20 pointer-events-none bg-[repeating-linear-gradient(0deg,transparent,transparent_2px,#160b05_3px,transparent_4px)]" />
                 <span
                   className="font-serif tracking-[0.22em] text-xs sm:text-[15px] font-black uppercase select-none relative z-10"
@@ -240,7 +240,7 @@ export default function LampSimulator({ initialVenueName = "YOUR CAFÉ LOGO" }: 
                   NOWAVE
                 </span>
               </div>
-              <div className="w-42 sm:w-50 h-2.5 sm:h-3 bg-gradient-to-r from-[#381f11] via-[#7d4c2a] to-[#30190d] border-y border-[#1e0e06] shadow-[inset_0_1px_3px_rgba(0,0,0,0.5)]" />
+              <div className="w-[168px] sm:w-[200px] h-2.5 sm:h-3 bg-gradient-to-r from-[#381f11] via-[#7d4c2a] to-[#30190d] border-y border-[#1e0e06] shadow-[inset_0_1px_3px_rgba(0,0,0,0.5)]" />
               <div className="w-40 sm:w-48 h-3 sm:h-3.5 rounded-b-lg bg-gradient-to-r from-[#3e2415] via-[#8d5832] to-[#361e10] border-b border-[#180a03] shadow-[0_6px_12px_rgba(0,0,0,0.7)] flex items-center justify-center">
                 <div className="w-full h-0.5 bg-[#201007]/80" />
               </div>

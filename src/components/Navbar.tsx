@@ -10,7 +10,7 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#0A0A0A]/92 backdrop-blur-md border-b border-nowave-border/60 py-3 shadow-2xl transition-all">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#0A0A0A]/95 backdrop-blur-md border-b border-nowave-border/60 py-3 shadow-2xl transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Brand Logo & Wordmark */}
@@ -97,7 +97,7 @@ export default function Navbar() {
           <div className="flex md:hidden items-center gap-2">
             <a
               href="#trial"
-              className="px-3 py-1.5 rounded-full bg-gradient-to-r from-nowave-brass to-[#b3883b] text-black font-semibold text-xs tracking-wide shadow-sm"
+              className="inline-flex items-center justify-center min-h-[38px] px-3.5 py-2 rounded-full bg-gradient-to-r from-nowave-brass to-[#b3883b] text-black font-semibold text-xs tracking-wide shadow-sm whitespace-nowrap"
             >
               Free Trial
             </a>
@@ -116,12 +116,12 @@ export default function Navbar() {
 
       {/* Mobile Drawer (Touch-Optimized for Instagram Bio Viewers) */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#0A0A0A]/98 backdrop-blur-2xl border-b border-nowave-border/80 px-6 py-6 space-y-5 animate-in slide-in-from-top-2 duration-200">
-          <nav className="flex flex-col space-y-3.5 text-base font-medium text-nowave-parchment">
+        <div className="md:hidden bg-[#0A0A0A]/[0.98] backdrop-blur-2xl border-b border-nowave-border/80 px-6 py-6 space-y-5">
+          <nav className="flex flex-col space-y-2 text-base font-medium text-nowave-parchment">
             <a
               href="#how-it-works"
               onClick={() => setMobileMenuOpen(false)}
-              className="hover:text-nowave-brass py-1.5 flex items-center justify-between border-b border-white/5"
+              className="hover:text-nowave-brass min-h-[44px] py-2.5 flex items-center justify-between border-b border-white/5"
             >
               <span>How It Works</span>
               <ArrowRight className="w-4 h-4 text-nowave-brass/60" />
@@ -129,7 +129,7 @@ export default function Navbar() {
             <a
               href="#interactive-lamp"
               onClick={() => setMobileMenuOpen(false)}
-              className="hover:text-nowave-brass py-1.5 flex items-center justify-between border-b border-white/5"
+              className="hover:text-nowave-brass min-h-[44px] py-2.5 flex items-center justify-between border-b border-white/5"
             >
               <span>Try 180° Simulator</span>
               <ArrowRight className="w-4 h-4 text-nowave-brass/60" />
@@ -137,7 +137,7 @@ export default function Navbar() {
             <a
               href="#specs"
               onClick={() => setMobileMenuOpen(false)}
-              className="hover:text-nowave-brass py-1.5 flex items-center justify-between border-b border-white/5"
+              className="hover:text-nowave-brass min-h-[44px] py-2.5 flex items-center justify-between border-b border-white/5"
             >
               <span>Woodcraft &amp; Hardware Specs</span>
               <ArrowRight className="w-4 h-4 text-nowave-brass/60" />
@@ -147,7 +147,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="text-[#E1306C] hover:text-white flex items-center gap-2.5 py-1.5 border-b border-white/5"
+              className="text-[#E1306C] hover:text-white flex items-center gap-2.5 min-h-[44px] py-2.5 border-b border-white/5"
             >
               <InstagramIcon className="w-4 h-4" />
               <span>Follow @no_wave.in on Instagram</span>
@@ -155,7 +155,7 @@ export default function Navbar() {
             <Link
               href="/admin/login"
               onClick={() => setMobileMenuOpen(false)}
-              className="text-nowave-parchmentMuted hover:text-nowave-brass flex items-center gap-2 pt-2 text-sm"
+              className="text-nowave-parchmentMuted hover:text-nowave-brass flex items-center gap-2 min-h-[44px] py-2.5 text-sm"
             >
               <ShieldCheck className="w-4 h-4 text-nowave-brass" />
               <span>Hospitality Partner &amp; Admin Login</span>
@@ -165,7 +165,7 @@ export default function Navbar() {
           <a
             href="#trial"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-center w-full py-3.5 rounded-full bg-gradient-to-r from-nowave-brass to-[#b3883b] text-black font-bold text-sm shadow-glowBrass active:scale-[0.98] transition-all"
+            className="flex items-center justify-center w-full min-h-[48px] py-3.5 rounded-full bg-gradient-to-r from-nowave-brass to-[#b3883b] text-black font-bold text-sm shadow-glowBrass active:scale-[0.98] transition-all"
           >
             Claim Free 2–4 Day Venue Trial
           </a>

@@ -14,7 +14,7 @@ export default function FloatingWhatsApp() {
   return (
     <aside
       aria-label="Direct WhatsApp contact"
-      className="fixed bottom-6 right-6 z-50 flex items-center group pointer-events-auto"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center group pointer-events-auto"
     >
       {/* Tooltip badge */}
       <span className="hidden sm:inline-block mr-3 px-3.5 py-1.5 rounded-full bg-[#121212]/95 border border-emerald-500/30 text-white text-xs font-medium shadow-2xl backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">

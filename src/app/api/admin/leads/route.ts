@@ -1,13 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
+import { ADMIN_SESSION_COOKIE, verifyAdminSessionToken } from "@/lib/auth";
 import { getTrialBookings, updateTrialStatus, deleteTrialBooking } from "@/lib/db";
 import { StoredTrialRequest } from "@/lib/validation";
 
-// GET /api/admin/leads - protected lead retrieval
-export async function GET(request: NextRequest) {
-  const sessionToken = request.cookies.get("nowave_admin_session")?.value;
-  if (!sessionToken || sessionToken !== "authenticated_nowave_admin_token") {
+async function requireAdmin(request: NextRequest): Promise<NextResponse | null> {
+  const sessionToken = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
+  const isValid = await verifyAdminSessionToken(sessionToken);
+  if (!isValid) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+  return null;
+}
+
+// GET /api/admin/leads - protected lead retrieval
+export async function GET(request: NextRequest) {
+  const unauthorized = await requireAdmin(request);
+  if (unauthorized) return unauthorized;
 
   try {
     const leads = await getTrialBookings();
@@ -19,10 +27,8 @@ export async function GET(request: NextRequest) {
 
 // PATCH /api/admin/leads - update lead status
 export async function PATCH(request: NextRequest) {
-  const sessionToken = request.cookies.get("nowave_admin_session")?.value;
-  if (!sessionToken || sessionToken !== "authenticated_nowave_admin_token") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const unauthorized = await requireAdmin(request);
+  if (unauthorized) return unauthorized;
 
   try {
     const body = await request.json();
@@ -54,10 +60,8 @@ export async function PATCH(request: NextRequest) {
 
 // DELETE /api/admin/leads - delete lead record
 export async function DELETE(request: NextRequest) {
-  const sessionToken = request.cookies.get("nowave_admin_session")?.value;
-  if (!sessionToken || sessionToken !== "authenticated_nowave_admin_token") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const unauthorized = await requireAdmin(request);
+  if (unauthorized) return unauthorized;
 
   try {
     const { searchParams } = new URL(request.url);

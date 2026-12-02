@@ -24,9 +24,12 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nowave.in"),
-  title: "NoWave — Wireless Invertible Table-Service Lamps | Bengaluru",
+  alternates: {
+    canonical: "/",
+  },
+  title: "NoWave — Wireless Table-Service Lamps | Bengaluru",
   description:
-    "With NoWave, your guests never have to wave again. Lathe-turned Channapatna wooden table lamps engineered in Bengaluru. Warm ambient lighting by default—one silent 180° tilt signals your staff.",
+    "Wireless Channapatna wood table lamps built in Bengaluru. Warm ambient glow by default—one silent 180° tilt turns crimson to alert waitstaff.",
   keywords: [
     "NoWave",
     "hospitality hardware",
@@ -49,24 +52,27 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "NoWave — No Wave. Just Tilt.",
-    description: "Silent, wireless turned wooden table-service lamps engineered for Bengaluru's premier specialty cafés and microbreweries.",
+    title: "NoWave — Wireless Table-Service Lamps | Bengaluru",
+    description:
+      "Wireless Channapatna wood table lamps built in Bengaluru. Warm ambient glow by default—one silent 180° tilt turns crimson to alert waitstaff.",
     url: "https://nowave.in",
     siteName: "NoWave.in",
+    locale: "en_IN",
     type: "website",
     images: [
       {
         url: "/images/nowave-logo.png",
-        width: 800,
-        height: 800,
+        width: 769,
+        height: 769,
         alt: "NoWave Official Laser-Engraved Wooden Logo Emblem",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NoWave — No Wave. Just Tilt.",
-    description: "Silent, wireless table-service lamps engineered for Bengaluru's premier specialty cafés and microbreweries.",
+    title: "NoWave — Wireless Table-Service Lamps | Bengaluru",
+    description:
+      "Wireless Channapatna wood table lamps built in Bengaluru. Warm ambient glow by default—one silent 180° tilt turns crimson to alert waitstaff.",
     images: ["/images/nowave-logo.png"],
   },
 };

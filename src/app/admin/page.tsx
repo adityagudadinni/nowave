@@ -100,8 +100,9 @@ export default function AdminDashboardPage() {
   };
 
   const handleLogout = async () => {
-    await fetch("/api/admin/auth", { method: "DELETE" });
+    await fetch("/api/admin/logout", { method: "POST" });
     router.push("/admin/login");
+    router.refresh();
   };
 
   const filteredLeads = Array.isArray(leads)
@@ -296,8 +297,8 @@ export default function AdminDashboardPage() {
                     <span className="flex items-center gap-1.5">
                       <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                       <a
-                        href={`tel:${lead.phone}`}
-                        className="hover:text-white underline underline-offset-2 font-mono"
+                        href={`tel:+91${lead.phone}`}
+                        className="inline-flex items-center min-h-[32px] py-1 hover:text-white underline underline-offset-2 font-mono"
                       >
                         +91 {lead.phone}
                       </a>
@@ -307,7 +308,7 @@ export default function AdminDashboardPage() {
                         <Mail className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                         <a
                           href={`mailto:${lead.email}`}
-                          className="hover:text-white underline underline-offset-2 truncate max-w-[200px]"
+                          className="inline-flex items-center min-h-[32px] py-1 hover:text-white underline underline-offset-2 truncate max-w-[200px]"
                         >
                           {lead.email}
                         </a>
@@ -335,7 +336,7 @@ export default function AdminDashboardPage() {
                 </div>
 
                 {/* Status Updater Dropdown, WhatsApp Direct Link & Delete (Touch Friendly) */}
-                <div className="flex items-center justify-between sm:justify-start gap-2.5 w-full lg:w-auto pt-3 lg:pt-0 border-t lg:border-t-0 border-nowave-border/50">
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-start gap-2.5 w-full lg:w-auto pt-3 lg:pt-0 border-t lg:border-t-0 border-nowave-border/50">
                   <a
                     href={`https://wa.me/91${lead.phone}?text=${encodeURIComponent(
                       `Hi ${lead.contactName}! Reaching out from NoWave Bengaluru regarding the free trial lamps for ${lead.venueName}.`

@@ -1,18 +1,41 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import {
+  ADMIN_SESSION_COOKIE,
+  getAdminCookieOptions,
+  verifyAdminSessionToken,
+} from "@/lib/auth";
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Protect /admin routes (except /admin/login)
   if (pathname.startsWith("/admin") && !pathname.startsWith("/admin/login")) {
-    const sessionToken = request.cookies.get("nowave_admin_session")?.value;
-    
-    // In production, session is verified with secure token
-    if (!sessionToken || sessionToken !== "authenticated_nowave_admin_token") {
+    const sessionToken = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
+    const isValid = await verifyAdminSessionToken(sessionToken);
+
+    if (!isValid) {
       const loginUrl = new URL("/admin/login", request.url);
       loginUrl.searchParams.set("from", pathname);
-      return NextResponse.redirect(loginUrl);
+      const redirectResponse = NextResponse.redirect(loginUrl);
+      if (sessionToken) {
+        redirectResponse.cookies.set({ ...getAdminCookieOptions(0), value: "" });
+      }
+      return redirectResponse;
+    }
+  }
+
+  // Protect /api/admin/* endpoints (except /api/admin/login and /api/admin/logout)
+  if (
+    pathname.startsWith("/api/admin") &&
+    pathname !== "/api/admin/login" &&
+    pathname !== "/api/admin/logout"
+  ) {
+    const sessionToken = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
+    const isValid = await verifyAdminSessionToken(sessionToken);
+
+    if (!isValid) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
   }
 
@@ -51,7 +74,7 @@ export function middleware(request: NextRequest) {
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   response.headers.set(
     "Permissions-Policy",
-    "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    "camera=(), microphone=(), geolocation=()"
   );
 
   return response;

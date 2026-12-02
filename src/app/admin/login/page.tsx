@@ -8,7 +8,7 @@ import { Lock, Mail, ArrowRight, AlertCircle, ShieldCheck } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [username, setUsername] = useState("nowave07.in@gmail.com");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -19,7 +19,7 @@ export default function AdminLoginPage() {
     setError(null);
 
     try {
-      const res = await fetch("/api/admin/auth", {
+      const res = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),
@@ -34,6 +34,7 @@ export default function AdminLoginPage() {
 
       // Success
       router.push("/admin");
+      router.refresh();
     } catch {
       setError("Network or server error during authentication");
       setLoading(false);
@@ -88,9 +89,10 @@ export default function AdminLoginPage() {
               <input
                 type="email"
                 required
+                autoComplete="username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder="nowave07.in@gmail.com"
+                placeholder="admin@yourdomain.com"
                 className="w-full bg-[#161616] border border-nowave-border rounded-xl px-4 py-3 text-base sm:text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none transition-colors"
               />
             </div>
@@ -103,6 +105,7 @@ export default function AdminLoginPage() {
               <input
                 type="password"
                 required
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
@@ -126,20 +129,12 @@ export default function AdminLoginPage() {
               )}
             </button>
           </form>
-
-          <div className="mt-6 pt-5 border-t border-nowave-border/60 text-center">
-            <p className="text-[11px] text-nowave-parchmentMuted/80">
-              Authorized Admin Account: <br />
-              <code className="text-nowave-brass font-mono">nowave07.in@gmail.com</code> /{" "}
-              <code className="text-nowave-brass font-mono">NoWave@Bengaluru2026</code>
-            </p>
-          </div>
         </div>
 
         <div className="text-center mt-6">
           <Link
             href="/"
-            className="text-xs text-nowave-parchmentMuted hover:text-nowave-brass transition-colors py-2 inline-block"
+            className="text-xs text-nowave-parchmentMuted hover:text-nowave-brass transition-colors px-3 py-2 min-h-[40px] inline-flex items-center"
           >
             ← Back to NoWave Home
           </Link>

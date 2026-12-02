@@ -24,8 +24,8 @@ yarn-debug.log*
 yarn-error.log*
 
 # Local env files (strict defense-in-depth: never commit local secrets)
-.env*.local
-.env
+.env*
+!.env.example
 
 # Vercel
 .vercel

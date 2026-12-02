@@ -4,19 +4,18 @@
 
 @layer base {
   :root {
-    --background: #F7F3EC;
-    --background-alt: #EFE8DC;
-    --foreground: #2E1E14;
-    --muted: #7A5A43;
-    --sage: #87A96B;
-    --sage-dark: #6C8B53;
-    --sage-tint: #EEF3E8;
-    --walnut: #5A3E2B;
-    --walnut-deep: #2E1E14;
-    --amber-glow: #D5851F;
-    --amber-glow-hover: #B86F16;
-    --amber-glow-soft: rgba(213, 133, 31, 0.25);
-    --border-warm: #DDD2C2;
+    --background: #F4E9DA;
+    --background-warm: #E8D2B5;
+    --background-elevated: #DFC39F;
+    --foreground: #230807;
+    --caption: #5C4A3E;
+    --sage-grey: #A5A79B;
+    --sage-grey-dark: #6E7065;
+    --sage-grey-mist: #ECECE8;
+    --burgundy: #590907;
+    --burgundy-hover: #420605;
+    --burgundy-blush: #F5E6E6;
+    --border-editorial: #C9B8A3;
   }
 
   html {
@@ -24,51 +23,51 @@
   }
 
   body {
-    background-color: #F7F3EC;
-    color: #2E1E14;
+    background-color: #F4E9DA;
+    color: #230807;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #87A96B;
-    color: #FFFFFF;
+    background-color: #590907;
+    color: #F4E9DA;
   }
 }
 
-/* Warm linen glassmorphism */
+/* Editorial cream & ivory glassmorphism */
 .glass-panel {
-  background: rgba(255, 252, 247, 0.88);
+  background: rgba(255, 250, 244, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid #DDD2C2;
-  box-shadow: 0 10px 30px -12px rgba(46, 30, 20, 0.08);
+  border: 1px solid #C9B8A3;
+  box-shadow: 0 12px 30px -12px rgba(35, 8, 7, 0.09);
 }
 
 .glass-panel-hover {
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .glass-panel-hover:hover {
-  border-color: #87A96B;
-  box-shadow: 0 14px 32px -12px rgba(46, 30, 20, 0.14), 0 0 0 1px rgba(135, 169, 107, 0.25);
+  border-color: #590907;
+  box-shadow: 0 16px 34px -12px rgba(89, 9, 7, 0.16), 0 0 0 1px rgba(89, 9, 7, 0.15);
 }
 
-/* Rich walnut gradient surface */
+/* Rich Deep Burgundy gradient surface */
 .wood-accent-gradient {
-  background: linear-gradient(135deg, #5A3E2B 0%, #3B271A 100%);
+  background: linear-gradient(135deg, #590907 0%, #3E0605 100%);
 }
 
-/* Warm custom scrollbar */
+/* Editorial scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #EFE8DC;
+  background: #E8D2B5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C8B9A6;
+  background: #A5A79B;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #5A3E2B;
+  background: #590907;
 }

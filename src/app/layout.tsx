@@ -20,7 +20,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#F7F3EC",
+  themeColor: "#E8D2B5",
 };
 
 export function generateMetadata(): Metadata {
@@ -89,7 +89,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${sans.variable} ${serif.variable} font-sans antialiased bg-cream text-walnut-deep selection:bg-sage selection:text-white overflow-x-hidden min-h-screen`}>
+      <body className={`${sans.variable} ${serif.variable} font-sans antialiased bg-cream-beige-light text-burgundy-ink selection:bg-burgundy selection:text-cream-beige-light overflow-x-hidden min-h-screen`}>
         {children}
       </body>
     </html>

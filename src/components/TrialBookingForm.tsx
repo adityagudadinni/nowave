@@ -77,7 +77,7 @@ export default function TrialBookingForm() {
           particleCount: 80,
           spread: 70,
           origin: { y: 0.6 },
-          colors: ["#D5851F", "#87A96B", "#5A3E2B"],
+          colors: ["#590907", "#A5A79B", "#E8D2B5"],
         });
       } catch {
         // Safe fallback
@@ -123,20 +123,20 @@ Looking forward to hearing from you.`;
   };
 
   return (
-    <section id="trial" className="py-24 relative overflow-hidden bg-cream">
+    <section id="trial" className="py-24 relative overflow-hidden bg-cream-beige/55">
       {/* Background ambient accents */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-amber-glow/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-sage-grey/20 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-tint border border-sage/50 text-sage-text text-xs font-semibold tracking-wider uppercase mb-4">
-            <ShieldCheck className="w-3.5 h-3.5 text-sage-dark" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-grey-mist border border-sage-grey text-sage-grey-text text-xs font-semibold tracking-wider uppercase mb-4">
+            <ShieldCheck className="w-3.5 h-3.5 text-burgundy" />
             <span>Zero-Risk Venue Pilot</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-serif font-bold text-walnut-deep tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-serif font-bold text-burgundy-ink tracking-tight">
             Claim Your Free 2–4 Day Venue Trial
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-walnut max-w-2xl mx-auto">
+          <p className="mt-4 text-base sm:text-lg text-burgundy-ink/90 max-w-2xl mx-auto">
             Experience the difference in your own café, bar, or restaurant in Bengaluru. We courier 10–20 customized wooden demo lamps, place them on your tables, and let your guests test them for a weekend.
           </p>
 
@@ -146,7 +146,7 @@ Looking forward to hearing from you.`;
               href={getWhatsAppLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 min-h-[44px] px-6 py-3 rounded-full bg-[#5E8044] hover:bg-[#4F6D38] text-white text-sm font-semibold transition-all shadow-sm active:scale-95"
+              className="inline-flex items-center gap-2.5 min-h-[44px] px-6 py-3 rounded-full bg-[#1F6E43] hover:bg-[#185735] text-white text-sm font-semibold transition-all shadow-sm active:scale-95"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Book via WhatsApp (+91 9008103547)</span>
@@ -154,40 +154,40 @@ Looking forward to hearing from you.`;
 
             <a
               href={`mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent("Inquiry regarding Free 2–4 Day Trial for Café")}`}
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-full bg-canvas-alt hover:bg-white text-walnut-deep border border-border-warm text-xs font-semibold transition-all"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-full bg-cream-beige-light hover:bg-white text-burgundy-ink border border-border-editorial text-xs font-semibold transition-all"
             >
-              <Mail className="w-3.5 h-3.5 text-amber-glow-hover" />
+              <Mail className="w-3.5 h-3.5 text-burgundy" />
               <span>Email: {OFFICIAL_EMAIL}</span>
             </a>
           </div>
         </div>
 
-        <div className="glass-panel rounded-3xl p-6 sm:p-12 border border-border-warm shadow-warmCard relative">
+        <div className="glass-panel rounded-3xl p-6 sm:p-12 border border-border-editorial shadow-editorialCard relative">
           {successData ? (
             <div className="text-center py-10 space-y-6">
-              <div className="w-20 h-20 mx-auto rounded-full bg-sage-tint border-2 border-sage flex items-center justify-center text-sage-text shadow-sm animate-bounce">
+              <div className="w-20 h-20 mx-auto rounded-full bg-sage-grey-mist border-2 border-sage-grey-dark flex items-center justify-center text-burgundy shadow-sm animate-bounce">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
 
               <div className="space-y-2">
-                <h3 className="text-2xl sm:text-3xl font-serif font-bold text-walnut-deep">
+                <h3 className="text-2xl sm:text-3xl font-serif font-bold text-burgundy-ink">
                   Trial Request Confirmed!
                 </h3>
-                <p className="text-sm text-walnut max-w-lg mx-auto">
+                <p className="text-sm text-burgundy-ink/90 max-w-lg mx-auto">
                   {successData.message}
                 </p>
-                <div className="inline-block bg-canvas-alt px-4 py-2 rounded-xl border border-border-warm text-xs text-walnut-deep font-mono font-semibold">
+                <div className="inline-block bg-cream-beige/70 px-4 py-2 rounded-xl border border-border-editorial text-xs text-burgundy-ink font-mono font-semibold">
                   Booking Reference ID: {successData.bookingId}
                 </div>
               </div>
 
               {/* Automated WhatsApp & Email Fallback */}
-              <div className="pt-6 border-t border-border-warm flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <div className="pt-6 border-t border-border-editorial flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a
                   href={getSubmittedWhatsAppLink()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 min-h-[44px] px-6 py-3.5 rounded-full bg-[#5E8044] hover:bg-[#4F6D38] text-white font-bold text-sm transition-all shadow-sm active:scale-95"
+                  className="inline-flex items-center gap-2.5 min-h-[44px] px-6 py-3.5 rounded-full bg-[#1F6E43] hover:bg-[#185735] text-white font-bold text-sm transition-all shadow-sm active:scale-95"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Send Details on WhatsApp (+91 9008103547)</span>
@@ -195,9 +195,9 @@ Looking forward to hearing from you.`;
 
                 <a
                   href={getSubmittedEmailLink()}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-5 py-3.5 rounded-full bg-canvas-alt hover:bg-white text-walnut-deep font-semibold text-xs border border-border-warm transition-all"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-5 py-3.5 rounded-full bg-cream-beige hover:bg-cream-beige-elevated text-burgundy-ink font-semibold text-xs border border-border-editorial transition-all"
                 >
-                  <Mail className="w-4 h-4 text-amber-glow-hover" />
+                  <Mail className="w-4 h-4 text-burgundy" />
                   <span>Email Confirmation Fallback</span>
                 </a>
 
@@ -218,7 +218,7 @@ Looking forward to hearing from you.`;
                       companyUrl: "",
                     });
                   }}
-                  className="inline-flex items-center justify-center min-h-[40px] px-3 py-2 text-xs text-walnut-muted hover:text-walnut-deep underline underline-offset-4 font-medium"
+                  className="inline-flex items-center justify-center min-h-[40px] px-3 py-2 text-xs text-burgundy-caption hover:text-burgundy underline underline-offset-4 font-medium"
                 >
                   Submit another venue
                 </button>
@@ -227,8 +227,8 @@ Looking forward to hearing from you.`;
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
               {errorMessage && (
-                <div className="p-4 rounded-xl bg-red-50 border border-red-300 text-red-900 text-sm flex items-center gap-3">
-                  <AlertCircle className="w-5 h-5 text-red-700 shrink-0" />
+                <div className="p-4 rounded-xl bg-burgundy-blush border border-burgundy/40 text-burgundy text-sm flex items-center gap-3">
+                  <AlertCircle className="w-5 h-5 text-burgundy shrink-0" />
                   <span>{errorMessage}</span>
                 </div>
               )}
@@ -247,8 +247,8 @@ Looking forward to hearing from you.`;
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {/* Venue Name */}
                 <div className="space-y-1.5">
-                  <label className="text-xs uppercase tracking-wider text-walnut-deep font-semibold">
-                    Café / Restaurant / Bar Name <span className="text-nowave-crimson">*</span>
+                  <label className="text-xs uppercase tracking-wider text-burgundy-ink font-semibold">
+                    Café / Restaurant / Bar Name <span className="text-burgundy">*</span>
                   </label>
                   <input
                     type="text"
@@ -256,17 +256,17 @@ Looking forward to hearing from you.`;
                     placeholder="e.g. Maverick & Farmer Coffee"
                     value={formData.venueName}
                     onChange={(e) => setFormData({ ...formData, venueName: e.target.value })}
-                    className="w-full bg-cream border border-border-warm rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-walnut-deep placeholder-walnut-muted/60 focus:border-amber-glow focus:outline-none transition-colors"
+                    className="w-full bg-cream-beige-light border border-border-editorial rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-burgundy-ink placeholder-burgundy-caption/60 focus:border-burgundy focus:outline-none transition-colors"
                   />
                   {fieldErrors.venueName && (
-                    <p className="text-xs text-red-700 font-medium">{fieldErrors.venueName[0]}</p>
+                    <p className="text-xs text-burgundy font-medium">{fieldErrors.venueName[0]}</p>
                   )}
                 </div>
 
                 {/* Contact Person Name */}
                 <div className="space-y-1.5">
-                  <label className="text-xs uppercase tracking-wider text-walnut-deep font-semibold">
-                    Your Name <span className="text-nowave-crimson">*</span>
+                  <label className="text-xs uppercase tracking-wider text-burgundy-ink font-semibold">
+                    Your Name <span className="text-burgundy">*</span>
                   </label>
                   <input
                     type="text"
@@ -274,22 +274,22 @@ Looking forward to hearing from you.`;
                     placeholder="e.g. Arjun Menon"
                     value={formData.contactName}
                     onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
-                    className="w-full bg-cream border border-border-warm rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-walnut-deep placeholder-walnut-muted/60 focus:border-amber-glow focus:outline-none transition-colors"
+                    className="w-full bg-cream-beige-light border border-border-editorial rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-burgundy-ink placeholder-burgundy-caption/60 focus:border-burgundy focus:outline-none transition-colors"
                   />
                   {fieldErrors.contactName && (
-                    <p className="text-xs text-red-700 font-medium">{fieldErrors.contactName[0]}</p>
+                    <p className="text-xs text-burgundy font-medium">{fieldErrors.contactName[0]}</p>
                   )}
                 </div>
 
                 {/* Role */}
                 <div className="space-y-1.5">
-                  <label className="text-xs uppercase tracking-wider text-walnut-deep font-semibold">
+                  <label className="text-xs uppercase tracking-wider text-burgundy-ink font-semibold">
                     Your Role in the Venue
                   </label>
                   <select
                     value={formData.role}
                     onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                    className="w-full bg-cream border border-border-warm rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-walnut-deep focus:border-amber-glow focus:outline-none transition-colors"
+                    className="w-full bg-cream-beige-light border border-border-editorial rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-burgundy-ink focus:border-burgundy focus:outline-none transition-colors"
                   >
                     <option value="Owner">Founder / Owner</option>
                     <option value="General Manager">General Manager (GM)</option>
@@ -301,12 +301,12 @@ Looking forward to hearing from you.`;
 
                 {/* Phone Number */}
                 <div className="space-y-1.5">
-                  <label className="text-xs uppercase tracking-wider text-walnut-deep font-semibold flex items-center justify-between gap-2">
-                    <span>Phone Number (WhatsApp) <span className="text-nowave-crimson">*</span></span>
-                    <span className="text-[10px] text-walnut-muted shrink-0 font-normal">10 digits without +91</span>
+                  <label className="text-xs uppercase tracking-wider text-burgundy-ink font-semibold flex items-center justify-between gap-2">
+                    <span>Phone Number (WhatsApp) <span className="text-burgundy">*</span></span>
+                    <span className="text-[10px] text-burgundy-caption shrink-0 font-normal">10 digits without +91</span>
                   </label>
                   <div className="relative">
-                    <span className="absolute inset-y-0 left-3.5 flex items-center text-xs text-walnut-muted font-mono pointer-events-none">
+                    <span className="absolute inset-y-0 left-3.5 flex items-center text-xs text-burgundy-caption font-mono pointer-events-none">
                       +91
                     </span>
                     <input
@@ -316,24 +316,24 @@ Looking forward to hearing from you.`;
                       placeholder="9876543210"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, "") })}
-                      className="w-full bg-cream border border-border-warm rounded-xl pl-12 pr-4 py-3 min-h-[44px] text-base sm:text-sm text-walnut-deep placeholder-walnut-muted/60 font-mono focus:border-amber-glow focus:outline-none transition-colors"
+                      className="w-full bg-cream-beige-light border border-border-editorial rounded-xl pl-12 pr-4 py-3 min-h-[44px] text-base sm:text-sm text-burgundy-ink placeholder-burgundy-caption/60 font-mono focus:border-burgundy focus:outline-none transition-colors"
                     />
                   </div>
                   {fieldErrors.phone && (
-                    <p className="text-xs text-red-700 font-medium">{fieldErrors.phone[0]}</p>
+                    <p className="text-xs text-burgundy font-medium">{fieldErrors.phone[0]}</p>
                   )}
                 </div>
 
                 {/* Bengaluru Area */}
                 <div className="space-y-1.5">
-                  <label className="text-xs uppercase tracking-wider text-walnut-deep font-semibold flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-sage-dark" />
-                    <span>Bengaluru Locality <span className="text-nowave-crimson">*</span></span>
+                  <label className="text-xs uppercase tracking-wider text-burgundy-ink font-semibold flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-burgundy" />
+                    <span>Bengaluru Locality <span className="text-burgundy">*</span></span>
                   </label>
                   <select
                     value={formData.area}
                     onChange={(e) => setFormData({ ...formData, area: e.target.value })}
-                    className="w-full bg-cream border border-border-warm rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-walnut-deep focus:border-amber-glow focus:outline-none transition-colors"
+                    className="w-full bg-cream-beige-light border border-border-editorial rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-burgundy-ink focus:border-burgundy focus:outline-none transition-colors"
                   >
                     <option value="Indiranagar">Indiranagar (100ft / 12th Main)</option>
                     <option value="Koramangala">Koramangala (Blocks 3, 4, 5, 6)</option>
@@ -349,9 +349,9 @@ Looking forward to hearing from you.`;
 
                 {/* Number of Tables */}
                 <div className="space-y-1.5">
-                  <label className="text-xs uppercase tracking-wider text-walnut-deep font-semibold flex items-center justify-between gap-2">
-                    <span>Number of Tables for Pilot <span className="text-nowave-crimson">*</span></span>
-                    <span className="text-amber-glow-hover text-xs font-bold shrink-0">{formData.tablesCount} Tables</span>
+                  <label className="text-xs uppercase tracking-wider text-burgundy-ink font-semibold flex items-center justify-between gap-2">
+                    <span>Number of Tables for Pilot <span className="text-burgundy">*</span></span>
+                    <span className="text-burgundy text-xs font-bold shrink-0">{formData.tablesCount} Tables</span>
                   </label>
                   <input
                     type="number"
@@ -359,10 +359,10 @@ Looking forward to hearing from you.`;
                     max={200}
                     value={formData.tablesCount}
                     onChange={(e) => setFormData({ ...formData, tablesCount: Number(e.target.value) })}
-                    className="w-full bg-cream border border-border-warm rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-walnut-deep focus:border-amber-glow focus:outline-none transition-colors"
+                    className="w-full bg-cream-beige-light border border-border-editorial rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-burgundy-ink focus:border-burgundy focus:outline-none transition-colors"
                   />
                   {fieldErrors.tablesCount && (
-                    <p className="text-xs text-red-700 font-medium">{fieldErrors.tablesCount[0]}</p>
+                    <p className="text-xs text-burgundy font-medium">{fieldErrors.tablesCount[0]}</p>
                   )}
                 </div>
               </div>
@@ -370,7 +370,7 @@ Looking forward to hearing from you.`;
               {/* Optional Email & Notes */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-1.5">
-                  <label className="text-xs uppercase tracking-wider text-walnut font-semibold">
+                  <label className="text-xs uppercase tracking-wider text-burgundy-caption font-semibold">
                     Email Address (Optional)
                   </label>
                   <input
@@ -378,34 +378,34 @@ Looking forward to hearing from you.`;
                     placeholder="manager@venue.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full bg-cream border border-border-warm rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-walnut-deep placeholder-walnut-muted/60 focus:border-amber-glow focus:outline-none transition-colors"
+                    className="w-full bg-cream-beige-light border border-border-editorial rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-burgundy-ink placeholder-burgundy-caption/60 focus:border-burgundy focus:outline-none transition-colors"
                   />
                   {fieldErrors.email && (
-                    <p className="text-xs text-red-700 font-medium">{fieldErrors.email[0]}</p>
+                    <p className="text-xs text-burgundy font-medium">{fieldErrors.email[0]}</p>
                   )}
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs uppercase tracking-wider text-walnut font-semibold">
+                  <label className="text-xs uppercase tracking-wider text-burgundy-caption font-semibold">
                     Preferred Ambient Color for Venue
                   </label>
                   <select
                     value={formData.ambientColor}
                     onChange={(e) => setFormData({ ...formData, ambientColor: e.target.value })}
-                    className="w-full bg-cream border border-border-warm rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-walnut-deep focus:border-amber-glow focus:outline-none transition-colors"
+                    className="w-full bg-cream-beige-light border border-border-editorial rounded-xl px-4 py-3 min-h-[44px] text-base sm:text-sm text-burgundy-ink focus:border-burgundy focus:outline-none transition-colors"
                   >
-                    <option value="Warm Candlelight">Warm Candlelight (2200K Cozy)</option>
-                    <option value="Golden Amber">Golden Amber (Pub / Brewery vibe)</option>
+                    <option value="Warm Candlelight">Warm Cream Glow / Candlelight (2200K)</option>
+                    <option value="Golden Amber">Warm Amber (Pub / Brewery vibe)</option>
                     <option value="Ocean Bistro">Ocean Bistro (Cool modern)</option>
-                    <option value="Botanical Sage">Botanical Sage (Garden café)</option>
-                    <option value="Custom Hex / Logo Match">Custom Hex / Logo Match</option>
+                    <option value="Botanical Sage">Muted Sage Mist (Garden café)</option>
+                    <option value="Custom Hex / Logo Match">Deep Burgundy / Custom Logo Match</option>
                   </select>
                 </div>
               </div>
 
               {/* Special Requests */}
               <div className="space-y-1.5">
-                <label className="text-xs uppercase tracking-wider text-walnut font-semibold">
+                <label className="text-xs uppercase tracking-wider text-burgundy-caption font-semibold">
                   Special Notes or Best Days for Pilot (e.g. Friday–Sunday dinner peak)
                 </label>
                 <textarea
@@ -414,7 +414,7 @@ Looking forward to hearing from you.`;
                   placeholder="e.g. Want to test on our rooftop deck during Saturday sundowner shift."
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  className="w-full bg-cream border border-border-warm rounded-xl px-4 py-3 text-base sm:text-sm text-walnut-deep placeholder-walnut-muted/60 focus:border-amber-glow focus:outline-none transition-colors resize-none"
+                  className="w-full bg-cream-beige-light border border-border-editorial rounded-xl px-4 py-3 text-base sm:text-sm text-burgundy-ink placeholder-burgundy-caption/60 focus:border-burgundy focus:outline-none transition-colors resize-none"
                 />
               </div>
 
@@ -422,7 +422,7 @@ Looking forward to hearing from you.`;
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full min-h-[52px] py-4 px-6 rounded-2xl bg-amber-glow hover:bg-amber-glow-hover text-walnut-deep font-bold text-base tracking-wide shadow-glowAmber active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full min-h-[52px] py-4 px-6 rounded-2xl bg-burgundy hover:bg-burgundy-hover text-cream-beige-light font-bold text-base tracking-wide shadow-glowBurgundy active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {loading ? (
                   <span>Securing Your Pilot Booking...</span>
@@ -434,19 +434,19 @@ Looking forward to hearing from you.`;
                 )}
               </button>
 
-              <div className="text-center text-xs text-walnut-muted flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2 font-medium">
+              <div className="text-center text-xs text-burgundy-caption flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2 font-medium">
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-sage-dark" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-burgundy" />
                   100% Free Trial
                 </span>
                 <span>•</span>
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-sage-dark" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-burgundy" />
                   Free delivery &amp; pickup in Bengaluru
                 </span>
                 <span>•</span>
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-sage-dark" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-burgundy" />
                   Staff trained in 60 seconds
                 </span>
               </div>

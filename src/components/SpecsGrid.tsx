@@ -41,17 +41,17 @@ export default function SpecsGrid() {
   ];
 
   return (
-    <section id="specs" className="py-24 relative bg-cream">
+    <section id="specs" className="py-24 relative bg-cream-beige-light">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-tint border border-sage/50 text-sage-text text-xs font-semibold tracking-wider uppercase mb-4">
-            <Award className="w-3.5 h-3.5 text-sage-dark" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-grey-mist border border-sage-grey text-sage-grey-text text-xs font-semibold tracking-wider uppercase mb-4">
+            <Award className="w-3.5 h-3.5 text-burgundy" />
             <span>Industrial Design &amp; Engineering</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-serif font-bold text-walnut-deep tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-serif font-bold text-burgundy-ink tracking-tight">
             Engineered For The Harshest Hospitality Floors
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-walnut">
+          <p className="mt-4 text-base sm:text-lg text-burgundy-ink/90">
             Designed and assembled in Bengaluru. Built to delight guests, streamline waitstaff, and withstand thousands of nightly table shifts.
           </p>
         </div>
@@ -62,21 +62,21 @@ export default function SpecsGrid() {
             return (
               <div
                 key={idx}
-                className="glass-panel glass-panel-hover rounded-2xl p-7 flex flex-col justify-between border border-border-warm group"
+                className="glass-panel glass-panel-hover rounded-2xl p-7 flex flex-col justify-between border border-border-editorial group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-xl bg-sage-tint border border-sage/40 flex items-center justify-center text-sage-text group-hover:bg-sage group-hover:text-white transition-all">
+                    <div className="w-12 h-12 rounded-xl bg-sage-grey-mist border border-sage-grey flex items-center justify-center text-burgundy group-hover:bg-burgundy group-hover:text-cream-beige-light group-hover:border-burgundy transition-all">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-walnut bg-canvas-alt px-2.5 py-1 rounded-md border border-border-warm font-semibold">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-burgundy bg-cream-beige/70 px-2.5 py-1 rounded-md border border-border-editorial font-semibold">
                       {item.badge}
                     </span>
                   </div>
-                  <h3 className="text-xl font-serif font-bold text-walnut-deep mb-2">
+                  <h3 className="text-xl font-serif font-bold text-burgundy-ink mb-2">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-walnut leading-relaxed">
+                  <p className="text-sm text-burgundy-ink/90 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>

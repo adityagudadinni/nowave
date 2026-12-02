@@ -20,7 +20,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#0A0A0A",
+  themeColor: "#F7F3EC",
 };
 
 export function generateMetadata(): Metadata {
@@ -88,8 +88,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth dark">
-      <body className={`${sans.variable} ${serif.variable} font-sans antialiased bg-nowave-bg text-nowave-parchment selection:bg-nowave-brass selection:text-black overflow-x-hidden min-h-screen`}>
+    <html lang="en" className="scroll-smooth">
+      <body className={`${sans.variable} ${serif.variable} font-sans antialiased bg-cream text-walnut-deep selection:bg-sage selection:text-white overflow-x-hidden min-h-screen`}>
         {children}
       </body>
     </html>

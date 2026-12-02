@@ -191,28 +191,28 @@ export default function AdminDashboardPage() {
   const getStatusBadge = (status: StoredTrialRequest["status"]) => {
     switch (status) {
       case "new":
-        return "bg-blue-500/20 text-blue-400 border-blue-500/40";
+        return "bg-amber-glow-tint text-amber-glow-hover border-amber-glow/50";
       case "contacted":
-        return "bg-amber-500/20 text-amber-400 border-amber-500/40";
+        return "bg-amber-glow-tint text-walnut-deep border-amber-glow/40";
       case "trial_dispatched":
-        return "bg-purple-500/20 text-purple-400 border-purple-500/40";
+        return "bg-canvas-alt text-walnut border-walnut/30";
       case "active_pilot":
-        return "bg-emerald-500/20 text-emerald-400 border-emerald-500/40";
+        return "bg-sage-tint text-sage-text border-sage/60";
       case "converted":
-        return "bg-nowave-brass/20 text-nowave-brass border-nowave-brass/40";
+        return "bg-sage text-white border-sage-dark";
       case "closed":
-        return "bg-gray-500/20 text-gray-400 border-gray-500/40";
+        return "bg-canvas-alt text-walnut-muted border-border-warm";
     }
   };
 
   return (
-    <div className="min-h-screen bg-nowave-bg text-nowave-parchment">
-      {/* Top Admin Nav */}
-      <header className="border-b border-nowave-border bg-[#0E0E0E] sticky top-0 z-30 shadow-md">
+    <div className="min-h-screen bg-cream text-walnut-deep">
+      {/* Top Admin Nav (Rich Walnut Header) */}
+      <header className="border-b border-walnut bg-walnut-rich sticky top-0 z-30 shadow-sm text-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="relative w-8 h-8 rounded-full overflow-hidden border border-nowave-brass/40 shrink-0">
+              <div className="relative w-8 h-8 rounded-full overflow-hidden border border-amber-glow/60 shrink-0 bg-walnut-deep">
                 <Image
                   src="/images/nowave-logo.png"
                   alt="NoWave Official Emblem"
@@ -221,11 +221,11 @@ export default function AdminDashboardPage() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <span className="font-serif tracking-[0.25em] text-lg font-bold text-white group-hover:text-nowave-brass transition-colors">
+              <span className="font-serif tracking-[0.25em] text-lg font-bold text-cream group-hover:text-amber-glow transition-colors">
                 NOWAVE
               </span>
             </Link>
-            <span className="text-[10px] sm:text-[11px] bg-nowave-brass/15 text-nowave-brass px-2 sm:px-2.5 py-0.5 rounded-full border border-nowave-brass/30 uppercase font-mono tracking-wider">
+            <span className="text-[10px] sm:text-[11px] bg-amber-glow/20 text-amber-glow px-2 sm:px-2.5 py-0.5 rounded-full border border-amber-glow/40 uppercase font-mono tracking-wider font-semibold">
               Admin Ops
             </span>
           </div>
@@ -235,7 +235,7 @@ export default function AdminDashboardPage() {
               type="button"
               onClick={() => fetchLeads()}
               disabled={loading}
-              className="p-2 rounded-lg bg-[#181818] border border-nowave-border text-nowave-parchmentMuted hover:text-white transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center"
+              className="p-2 rounded-lg bg-walnut-deep/70 border border-cream/20 text-cream/85 hover:text-amber-glow transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center"
               title="Refresh leads"
               aria-label="Refresh leads"
             >
@@ -245,7 +245,7 @@ export default function AdminDashboardPage() {
             <button
               type="button"
               onClick={handleLogout}
-              className="flex items-center gap-1.5 text-xs text-nowave-parchmentMuted hover:text-red-400 px-3 py-2 rounded-lg border border-nowave-border/60 hover:border-red-500/40 transition-colors min-h-[40px]"
+              className="flex items-center gap-1.5 text-xs text-cream/90 hover:text-amber-glow px-3 py-2 rounded-lg border border-cream/20 hover:border-amber-glow/50 transition-colors min-h-[40px]"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Sign Out</span>
@@ -260,16 +260,16 @@ export default function AdminDashboardPage() {
         {errorBanner && (
           <div
             role="alert"
-            className="mb-6 p-3.5 rounded-xl bg-red-950/50 border border-red-500/50 text-red-200 text-xs flex items-center justify-between gap-3"
+            className="mb-6 p-3.5 rounded-xl bg-red-50 border border-red-300 text-red-900 text-xs flex items-center justify-between gap-3"
           >
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-red-700 shrink-0" />
               <span>{errorBanner}</span>
             </div>
             <button
               type="button"
               onClick={() => setErrorBanner(null)}
-              className="text-red-300 hover:text-white px-2 py-1 text-xs font-medium shrink-0"
+              className="text-red-800 hover:text-red-950 px-2 py-1 text-xs font-semibold shrink-0"
             >
               Dismiss
             </button>
@@ -278,57 +278,57 @@ export default function AdminDashboardPage() {
 
         {/* Notice banner */}
         {notice && (
-          <div className="mb-6 p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-200 text-xs flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <div className="mb-6 p-3 rounded-xl bg-sage-tint border border-sage/60 text-sage-text text-xs flex items-center gap-2 font-medium">
+            <CheckCircle2 className="w-4 h-4 text-sage-dark shrink-0" />
             <span>{notice}</span>
           </div>
         )}
 
-        {/* Metric Cards (Responsive Grid) */}
+        {/* Metric Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
-          <div className="glass-panel p-4 sm:p-5 rounded-2xl border border-nowave-border">
-            <div className="text-[11px] sm:text-xs uppercase text-nowave-parchmentMuted font-medium">Total Venue Leads</div>
-            <div className="text-2xl sm:text-3xl font-serif font-bold text-white mt-1">{leads.length}</div>
+          <div className="glass-panel p-4 sm:p-5 rounded-2xl border border-border-warm">
+            <div className="text-[11px] sm:text-xs uppercase text-walnut-muted font-semibold">Total Venue Leads</div>
+            <div className="text-2xl sm:text-3xl font-serif font-bold text-walnut-deep mt-1">{leads.length}</div>
           </div>
-          <div className="glass-panel p-4 sm:p-5 rounded-2xl border border-nowave-border">
-            <div className="text-[11px] sm:text-xs uppercase text-blue-400 font-medium">New Inquiries</div>
-            <div className="text-2xl sm:text-3xl font-serif font-bold text-blue-400 mt-1">
+          <div className="glass-panel p-4 sm:p-5 rounded-2xl border border-border-warm">
+            <div className="text-[11px] sm:text-xs uppercase text-amber-glow-hover font-semibold">New Inquiries</div>
+            <div className="text-2xl sm:text-3xl font-serif font-bold text-amber-glow-hover mt-1">
               {leads.filter((l) => l.status === "new").length}
             </div>
           </div>
-          <div className="glass-panel p-4 sm:p-5 rounded-2xl border border-nowave-border">
-            <div className="text-[11px] sm:text-xs uppercase text-emerald-400 font-medium">Active Pilots</div>
-            <div className="text-2xl sm:text-3xl font-serif font-bold text-emerald-400 mt-1">
+          <div className="glass-panel p-4 sm:p-5 rounded-2xl border border-border-warm">
+            <div className="text-[11px] sm:text-xs uppercase text-sage-text font-semibold">Active Pilots</div>
+            <div className="text-2xl sm:text-3xl font-serif font-bold text-sage-text mt-1">
               {leads.filter((l) => l.status === "active_pilot" || l.status === "trial_dispatched").length}
             </div>
           </div>
-          <div className="glass-panel p-4 sm:p-5 rounded-2xl border border-nowave-border">
-            <div className="text-[11px] sm:text-xs uppercase text-nowave-brass font-medium">Tables Pipeline</div>
-            <div className="text-2xl sm:text-3xl font-serif font-bold text-nowave-brass mt-1">
+          <div className="glass-panel p-4 sm:p-5 rounded-2xl border border-border-warm">
+            <div className="text-[11px] sm:text-xs uppercase text-walnut font-semibold">Tables Pipeline</div>
+            <div className="text-2xl sm:text-3xl font-serif font-bold text-walnut mt-1">
               {leads.reduce((acc, curr) => acc + (curr.tablesCount || 0), 0)}
             </div>
           </div>
         </div>
 
-        {/* Filters, Search & Bulk Clear (Mobile Optimized Stack) */}
+        {/* Filters, Search & Bulk Clear */}
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-between items-stretch sm:items-center mb-6">
           <div className="relative w-full sm:w-80">
-            <Search className="w-4 h-4 text-nowave-parchmentMuted absolute left-3.5 top-3" />
+            <Search className="w-4 h-4 text-walnut-muted absolute left-3.5 top-3" />
             <input
               type="text"
               placeholder="Search venue, contact, area, phone..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-[#141414] border border-nowave-border rounded-xl pl-10 pr-4 py-2.5 text-base sm:text-sm text-nowave-parchment placeholder-nowave-parchmentMuted/50 focus:border-nowave-brass focus:outline-none"
+              className="w-full bg-white border border-border-warm rounded-xl pl-10 pr-4 py-2.5 text-base sm:text-sm text-walnut-deep placeholder-walnut-muted/60 focus:border-amber-glow focus:outline-none"
             />
           </div>
 
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
-            <Filter className="w-4 h-4 text-nowave-brass shrink-0" />
+            <Filter className="w-4 h-4 text-sage-dark shrink-0" />
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="flex-1 sm:w-auto bg-[#141414] border border-nowave-border rounded-xl px-4 py-2.5 text-base sm:text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none min-h-[42px]"
+              className="flex-1 sm:w-auto bg-white border border-border-warm rounded-xl px-4 py-2.5 text-base sm:text-sm text-walnut-deep focus:border-amber-glow focus:outline-none min-h-[42px]"
             >
               <option value="all">All Statuses ({leads.length})</option>
               <option value="new">New</option>
@@ -347,8 +347,8 @@ export default function AdminDashboardPage() {
                   disabled={clearingAll}
                   className={`px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition-colors min-h-[42px] whitespace-nowrap flex items-center gap-1.5 disabled:opacity-50 ${
                     confirmClearAll
-                      ? "bg-red-600 hover:bg-red-500 text-white border-red-400"
-                      : "bg-red-950/30 hover:bg-red-950/60 text-red-300 border-red-500/30"
+                      ? "bg-nowave-crimson hover:bg-red-700 text-white border-red-700"
+                      : "bg-red-50 hover:bg-red-100 text-red-800 border-red-200"
                   }`}
                 >
                   <Trash2 className="w-3.5 h-3.5 shrink-0" />
@@ -364,7 +364,7 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setConfirmClearAll(false)}
-                    className="px-2.5 py-2.5 rounded-xl text-xs text-nowave-parchmentMuted hover:text-white border border-nowave-border min-h-[42px]"
+                    className="px-2.5 py-2.5 rounded-xl text-xs text-walnut hover:text-walnut-deep bg-white border border-border-warm min-h-[42px]"
                   >
                     Cancel
                   </button>
@@ -374,15 +374,15 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        {/* Leads Cards (Touch-Friendly Responsive Layout) */}
+        {/* Leads Cards */}
         {loading ? (
-          <div className="text-center py-20 text-nowave-parchmentMuted">
-            <RefreshCw className="w-8 h-8 animate-spin mx-auto text-nowave-brass mb-3" />
+          <div className="text-center py-20 text-walnut-muted">
+            <RefreshCw className="w-8 h-8 animate-spin mx-auto text-amber-glow-hover mb-3" />
             <p>Fetching leads from Supabase...</p>
           </div>
         ) : filteredLeads.length === 0 ? (
-          <div className="text-center py-20 glass-panel rounded-2xl border border-nowave-border">
-            <p className="text-nowave-parchmentMuted">
+          <div className="text-center py-20 glass-panel rounded-2xl border border-border-warm">
+            <p className="text-walnut-muted">
               {leads.length === 0
                 ? "No trial requests yet."
                 : "No trial requests match your current search."}
@@ -393,21 +393,21 @@ export default function AdminDashboardPage() {
             {filteredLeads.map((lead) => (
               <div
                 key={lead.id}
-                className="glass-panel rounded-2xl p-5 sm:p-6 border border-nowave-border/80 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5 hover:border-nowave-brass/40 transition-all shadow-sm"
+                className="glass-panel rounded-2xl p-5 sm:p-6 border border-border-warm flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5 hover:border-sage transition-all shadow-sm"
               >
                 <div className="space-y-2.5 w-full lg:flex-1">
                   <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                    <span className="text-lg sm:text-xl font-serif font-bold text-white">
+                    <span className="text-lg sm:text-xl font-serif font-bold text-walnut-deep">
                       {lead.venueName}
                     </span>
                     <span
-                      className={`text-[11px] sm:text-xs px-2.5 py-0.5 rounded-full border font-medium uppercase tracking-wider ${getStatusBadge(
+                      className={`text-[11px] sm:text-xs px-2.5 py-0.5 rounded-full border font-semibold uppercase tracking-wider ${getStatusBadge(
                         lead.status
                       )}`}
                     >
                       {lead.status.replace("_", " ")}
                     </span>
-                    <span className="text-[11px] text-nowave-parchmentMuted/70 font-mono">
+                    <span className="text-[11px] text-walnut-muted font-mono">
                       {new Date(lead.createdAt).toLocaleDateString("en-IN", {
                         day: "numeric",
                         month: "short",
@@ -417,61 +417,61 @@ export default function AdminDashboardPage() {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-y-1.5 gap-x-4 text-xs text-nowave-parchmentMuted">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-y-1.5 gap-x-4 text-xs text-walnut">
                     <span className="flex items-center gap-1.5">
-                      <User className="w-3.5 h-3.5 text-nowave-brass shrink-0" />
+                      <User className="w-3.5 h-3.5 text-amber-glow-hover shrink-0" />
                       <span>{lead.contactName} ({lead.role})</span>
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <Phone className="w-3.5 h-3.5 text-sage-dark shrink-0" />
                       <a
                         href={`tel:+91${lead.phone}`}
-                        className="inline-flex items-center min-h-[32px] py-1 hover:text-white underline underline-offset-2 font-mono"
+                        className="inline-flex items-center min-h-[32px] py-1 hover:text-walnut-deep underline underline-offset-2 font-mono font-medium"
                       >
                         +91 {lead.phone}
                       </a>
                     </span>
                     {lead.email && (
                       <span className="flex items-center gap-1.5">
-                        <Mail className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                        <Mail className="w-3.5 h-3.5 text-sage-dark shrink-0" />
                         <a
                           href={`mailto:${lead.email}`}
-                          className="inline-flex items-center min-h-[32px] py-1 hover:text-white underline underline-offset-2 truncate max-w-[200px]"
+                          className="inline-flex items-center min-h-[32px] py-1 hover:text-walnut-deep underline underline-offset-2 truncate max-w-[200px]"
                         >
                           {lead.email}
                         </a>
                       </span>
                     )}
                     <span className="flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-nowave-brass shrink-0" />
+                      <MapPin className="w-3.5 h-3.5 text-amber-glow-hover shrink-0" />
                       <span>{lead.area}</span>
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <Layers className="w-3.5 h-3.5 text-nowave-brass shrink-0" />
+                      <Layers className="w-3.5 h-3.5 text-amber-glow-hover shrink-0" />
                       <span>{lead.tablesCount} Tables</span>
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                      <Sparkles className="w-3.5 h-3.5 text-amber-glow-hover shrink-0" />
                       <span>{lead.ambientColor}</span>
                     </span>
                   </div>
 
                   {lead.notes && (
-                    <p className="text-xs text-nowave-parchment/80 italic bg-[#161616] p-2.5 rounded-lg border border-white/5">
+                    <p className="text-xs text-walnut italic bg-canvas-alt p-2.5 rounded-lg border border-border-warm">
                       &quot;{lead.notes}&quot;
                     </p>
                   )}
                 </div>
 
-                {/* Status Updater Dropdown, WhatsApp Direct Link & Delete (Touch Friendly) */}
-                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-start gap-2.5 w-full lg:w-auto pt-3 lg:pt-0 border-t lg:border-t-0 border-nowave-border/50">
+                {/* Status Updater Dropdown, WhatsApp Direct Link & Delete */}
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-start gap-2.5 w-full lg:w-auto pt-3 lg:pt-0 border-t lg:border-t-0 border-border-warm">
                   <a
                     href={`https://wa.me/91${lead.phone}?text=${encodeURIComponent(
                       `Hi ${lead.contactName}! Reaching out from NoWave Bengaluru regarding the free trial lamps for ${lead.venueName}.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 sm:flex-initial text-center px-3.5 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 text-xs font-semibold border border-emerald-500/40 transition-colors min-h-[42px] flex items-center justify-center"
+                    className="flex-1 sm:flex-initial text-center px-3.5 py-2.5 rounded-xl bg-sage-tint hover:bg-sage text-sage-text hover:text-white text-xs font-semibold border border-sage/60 transition-colors min-h-[42px] flex items-center justify-center"
                   >
                     WhatsApp Lead
                   </a>
@@ -482,7 +482,7 @@ export default function AdminDashboardPage() {
                     onChange={(e) =>
                       handleStatusChange(lead.id, e.target.value as StoredTrialRequest["status"])
                     }
-                    className="flex-1 sm:flex-initial bg-[#181818] border border-nowave-border rounded-xl px-3 py-2.5 text-xs text-nowave-parchment focus:border-nowave-brass focus:outline-none min-h-[42px]"
+                    className="flex-1 sm:flex-initial bg-white border border-border-warm rounded-xl px-3 py-2.5 text-xs text-walnut-deep focus:border-amber-glow focus:outline-none min-h-[42px]"
                   >
                     <option value="new">New</option>
                     <option value="contacted">Contacted</option>
@@ -497,7 +497,7 @@ export default function AdminDashboardPage() {
                     onClick={() => handleDeleteLead(lead.id, lead.venueName)}
                     disabled={deletingId === lead.id}
                     title="Delete lead record"
-                    className="p-2.5 rounded-xl bg-red-950/20 hover:bg-red-950/50 text-red-400/80 hover:text-red-300 border border-red-500/20 transition-colors min-h-[42px] min-w-[42px] flex items-center justify-center shrink-0 disabled:opacity-50"
+                    className="p-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 hover:text-red-900 border border-red-200 transition-colors min-h-[42px] min-w-[42px] flex items-center justify-center shrink-0 disabled:opacity-50"
                     aria-label="Delete lead"
                   >
                     <Trash2 className={`w-4 h-4 ${deletingId === lead.id ? "animate-pulse" : ""}`} />

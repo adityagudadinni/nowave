@@ -23,21 +23,21 @@ export function InstagramIcon({ className = "w-4 h-4" }: { className?: string })
 
 export default function InstagramBanner() {
   return (
-    <section className="py-12 relative border-y border-nowave-border/40 bg-gradient-to-r from-[#0F0E0D] via-[#161412] to-[#0F0E0D]">
+    <section className="py-12 relative border-y border-border-warm bg-canvas-alt">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 glass-panel rounded-3xl p-6 sm:p-8 border border-nowave-brass/20">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 glass-panel rounded-3xl p-6 sm:p-8 border border-border-warm">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white shadow-lg shrink-0">
-              <InstagramIcon className="w-6 h-6" />
+            <div className="w-12 h-12 rounded-2xl wood-accent-gradient flex items-center justify-center text-cream shadow-md shrink-0 border border-walnut">
+              <InstagramIcon className="w-6 h-6 text-amber-glow" />
             </div>
             <div>
-              <div className="text-xs uppercase tracking-widest text-nowave-brass font-bold">
+              <div className="text-xs uppercase tracking-widest text-sage-text font-bold">
                 Follow The Hospitality Movement
               </div>
-              <h3 className="text-lg sm:text-xl font-serif font-bold text-nowave-parchment">
+              <h3 className="text-lg sm:text-xl font-serif font-bold text-walnut-deep">
                 See NoWave in action on Bengaluru café tables — Follow @no_wave.in
               </h3>
-              <p className="text-xs sm:text-sm text-nowave-parchmentMuted mt-0.5">
+              <p className="text-xs sm:text-sm text-walnut mt-0.5">
                 Real customer reactions, live café installations in Indiranagar &amp; Koramangala, and woodcraft reels.
               </p>
             </div>
@@ -47,9 +47,9 @@ export default function InstagramBanner() {
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/15 transition-all shadow-md group shrink-0"
+            className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-full bg-sage-tint hover:bg-sage text-sage-text hover:text-white font-semibold text-sm border border-sage/50 transition-all shadow-sm group shrink-0"
           >
-            <InstagramIcon className="w-4 h-4 text-[#E1306C]" />
+            <InstagramIcon className="w-4 h-4" />
             <span>Visit @no_wave.in</span>
             <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </a>

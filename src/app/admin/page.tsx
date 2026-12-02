@@ -18,6 +18,7 @@ import {
   Trash2,
   Mail,
   CheckCircle2,
+  AlertCircle,
 } from "lucide-react";
 
 export default function AdminDashboardPage() {
@@ -28,24 +29,35 @@ export default function AdminDashboardPage() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [confirmClearAll, setConfirmClearAll] = useState(false);
+  const [clearingAll, setClearingAll] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [errorBanner, setErrorBanner] = useState<string | null>(null);
 
   const fetchLeads = useCallback(async () => {
     setLoading(true);
+    setErrorBanner(null);
     try {
-      const res = await fetch("/api/admin/leads");
+      const res = await fetch("/api/admin/leads", {
+        credentials: "include",
+      });
       if (res.status === 401) {
         router.push("/admin/login");
         return;
       }
       const data = await res.json();
+      if (!res.ok) {
+        setErrorBanner(data?.error || `Failed to load leads (${res.status})`);
+        setLeads([]);
+        return;
+      }
       if (data && Array.isArray(data.leads)) {
         setLeads(data.leads);
       } else {
         setLeads([]);
       }
-    } catch (err) {
-      console.error("Failed to load leads", err);
+    } catch {
+      setErrorBanner("Network error while fetching leads from Supabase.");
       setLeads([]);
     } finally {
       setLoading(false);
@@ -56,51 +68,108 @@ export default function AdminDashboardPage() {
     fetchLeads();
   }, [fetchLeads]);
 
+  useEffect(() => {
+    if (!confirmClearAll) return;
+    const timer = setTimeout(() => setConfirmClearAll(false), 5000);
+    return () => clearTimeout(timer);
+  }, [confirmClearAll]);
+
   const handleStatusChange = async (id: string, newStatus: StoredTrialRequest["status"]) => {
     setUpdatingId(id);
+    setErrorBanner(null);
     try {
       const res = await fetch("/api/admin/leads", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify({ id, status: newStatus }),
       });
-      if (res.ok) {
-        setLeads((prev) =>
-          prev.map((l) => (l.id === id ? { ...l, status: newStatus } : l))
-        );
-        setNotice(`Lead status updated to ${newStatus.replace("_", " ")}`);
-        setTimeout(() => setNotice(null), 3000);
+      if (res.status === 401) {
+        router.push("/admin/login");
+        return;
       }
-    } catch (err) {
-      console.error("Failed to update status", err);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorBanner(data?.error || `Failed to update status (${res.status})`);
+        return;
+      }
+      setLeads((prev) =>
+        prev.map((l) => (l.id === id ? { ...l, status: newStatus } : l))
+      );
+      setNotice(`Lead status updated to ${newStatus.replace("_", " ")}`);
+      setTimeout(() => setNotice(null), 3000);
+    } catch {
+      setErrorBanner("Network error while updating lead status.");
     } finally {
       setUpdatingId(null);
     }
   };
 
   const handleDeleteLead = async (id: string, venueName: string) => {
-    if (!confirm(`Are you sure you want to delete the trial lead for "${venueName}"?`)) {
-      return;
-    }
     setDeletingId(id);
+    setErrorBanner(null);
     try {
       const res = await fetch(`/api/admin/leads?id=${encodeURIComponent(id)}`, {
         method: "DELETE",
+        credentials: "include",
       });
-      if (res.ok) {
-        setLeads((prev) => prev.filter((l) => l.id !== id));
-        setNotice(`Lead for "${venueName}" removed.`);
-        setTimeout(() => setNotice(null), 3000);
+      if (res.status === 401) {
+        router.push("/admin/login");
+        return;
       }
-    } catch (err) {
-      console.error("Failed to delete lead", err);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorBanner(data?.error || `Failed to delete lead (${res.status})`);
+        return;
+      }
+      setLeads((prev) => prev.filter((l) => l.id !== id));
+      setNotice(`Lead for "${venueName}" deleted.`);
+      setTimeout(() => setNotice(null), 3000);
+    } catch {
+      setErrorBanner("Network error while deleting lead.");
     } finally {
       setDeletingId(null);
     }
   };
 
+  const handleClearAll = async () => {
+    if (!confirmClearAll) {
+      setConfirmClearAll(true);
+      return;
+    }
+
+    setClearingAll(true);
+    setErrorBanner(null);
+    try {
+      const res = await fetch("/api/admin/leads?all=true", {
+        method: "DELETE",
+        credentials: "include",
+      });
+      if (res.status === 401) {
+        router.push("/admin/login");
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorBanner(data?.error || `Failed to clear leads (${res.status})`);
+        return;
+      }
+      setLeads([]);
+      setConfirmClearAll(false);
+      setNotice("All leads cleared from database.");
+      setTimeout(() => setNotice(null), 3000);
+    } catch {
+      setErrorBanner("Network error while clearing leads.");
+    } finally {
+      setClearingAll(false);
+    }
+  };
+
   const handleLogout = async () => {
-    await fetch("/api/admin/logout", { method: "POST" });
+    await fetch("/api/admin/logout", {
+      method: "POST",
+      credentials: "include",
+    });
     router.push("/admin/login");
     router.refresh();
   };
@@ -163,6 +232,7 @@ export default function AdminDashboardPage() {
 
           <div className="flex items-center gap-2 sm:gap-3">
             <button
+              type="button"
               onClick={() => fetchLeads()}
               disabled={loading}
               className="p-2 rounded-lg bg-[#181818] border border-nowave-border text-nowave-parchmentMuted hover:text-white transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center"
@@ -173,6 +243,7 @@ export default function AdminDashboardPage() {
             </button>
 
             <button
+              type="button"
               onClick={handleLogout}
               className="flex items-center gap-1.5 text-xs text-nowave-parchmentMuted hover:text-red-400 px-3 py-2 rounded-lg border border-nowave-border/60 hover:border-red-500/40 transition-colors min-h-[40px]"
             >
@@ -185,6 +256,26 @@ export default function AdminDashboardPage() {
 
       {/* Main Content Area */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        {/* Error alert banner */}
+        {errorBanner && (
+          <div
+            role="alert"
+            className="mb-6 p-3.5 rounded-xl bg-red-950/50 border border-red-500/50 text-red-200 text-xs flex items-center justify-between gap-3"
+          >
+            <div className="flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+              <span>{errorBanner}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setErrorBanner(null)}
+              className="text-red-300 hover:text-white px-2 py-1 text-xs font-medium shrink-0"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
+
         {/* Notice banner */}
         {notice && (
           <div className="mb-6 p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-200 text-xs flex items-center gap-2">
@@ -219,7 +310,7 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        {/* Filters & Search (Mobile Optimized Stack) */}
+        {/* Filters, Search & Bulk Clear (Mobile Optimized Stack) */}
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-between items-stretch sm:items-center mb-6">
           <div className="relative w-full sm:w-80">
             <Search className="w-4 h-4 text-nowave-parchmentMuted absolute left-3.5 top-3" />
@@ -232,12 +323,12 @@ export default function AdminDashboardPage() {
             />
           </div>
 
-          <div className="flex items-center gap-2 w-full sm:w-auto">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
             <Filter className="w-4 h-4 text-nowave-brass shrink-0" />
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full sm:w-auto bg-[#141414] border border-nowave-border rounded-xl px-4 py-2.5 text-base sm:text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none"
+              className="flex-1 sm:w-auto bg-[#141414] border border-nowave-border rounded-xl px-4 py-2.5 text-base sm:text-sm text-nowave-parchment focus:border-nowave-brass focus:outline-none min-h-[42px]"
             >
               <option value="all">All Statuses ({leads.length})</option>
               <option value="new">New</option>
@@ -247,6 +338,39 @@ export default function AdminDashboardPage() {
               <option value="converted">Converted</option>
               <option value="closed">Closed</option>
             </select>
+
+            {leads.length > 0 && (
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleClearAll}
+                  disabled={clearingAll}
+                  className={`px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition-colors min-h-[42px] whitespace-nowrap flex items-center gap-1.5 disabled:opacity-50 ${
+                    confirmClearAll
+                      ? "bg-red-600 hover:bg-red-500 text-white border-red-400"
+                      : "bg-red-950/30 hover:bg-red-950/60 text-red-300 border-red-500/30"
+                  }`}
+                >
+                  <Trash2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>
+                    {clearingAll
+                      ? "Clearing..."
+                      : confirmClearAll
+                      ? "Confirm Clear All?"
+                      : "Clear All"}
+                  </span>
+                </button>
+                {confirmClearAll && !clearingAll && (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmClearAll(false)}
+                    className="px-2.5 py-2.5 rounded-xl text-xs text-nowave-parchmentMuted hover:text-white border border-nowave-border min-h-[42px]"
+                  >
+                    Cancel
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
 
@@ -254,11 +378,15 @@ export default function AdminDashboardPage() {
         {loading ? (
           <div className="text-center py-20 text-nowave-parchmentMuted">
             <RefreshCw className="w-8 h-8 animate-spin mx-auto text-nowave-brass mb-3" />
-            <p>Fetching leads from secure repository...</p>
+            <p>Fetching leads from Supabase...</p>
           </div>
         ) : filteredLeads.length === 0 ? (
           <div className="text-center py-20 glass-panel rounded-2xl border border-nowave-border">
-            <p className="text-nowave-parchmentMuted">No trial requests match your current search.</p>
+            <p className="text-nowave-parchmentMuted">
+              {leads.length === 0
+                ? "No trial requests yet."
+                : "No trial requests match your current search."}
+            </p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -365,13 +493,14 @@ export default function AdminDashboardPage() {
                   </select>
 
                   <button
+                    type="button"
                     onClick={() => handleDeleteLead(lead.id, lead.venueName)}
                     disabled={deletingId === lead.id}
                     title="Delete lead record"
-                    className="p-2.5 rounded-xl bg-red-950/20 hover:bg-red-950/50 text-red-400/80 hover:text-red-300 border border-red-500/20 transition-colors min-h-[42px] min-w-[42px] flex items-center justify-center shrink-0"
+                    className="p-2.5 rounded-xl bg-red-950/20 hover:bg-red-950/50 text-red-400/80 hover:text-red-300 border border-red-500/20 transition-colors min-h-[42px] min-w-[42px] flex items-center justify-center shrink-0 disabled:opacity-50"
                     aria-label="Delete lead"
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className={`w-4 h-4 ${deletingId === lead.id ? "animate-pulse" : ""}`} />
                   </button>
                 </div>
               </div>

@@ -48,17 +48,17 @@ export default function Footer() {
             </h4>
             <ul className="space-y-1 text-sm">
               <li>
-                <a href="#how-it-works" className="inline-flex items-center min-h-[36px] text-cream-beige-light/85 hover:text-cream-beige transition-colors">
+                <a href="#how-it-works" className="relative inline-flex items-center min-h-[36px] text-cream-beige-light/85 [@media(hover:hover)]:hover:text-cream-beige transition-colors duration-300 after:content-[''] after:absolute after:bottom-1 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-[#E8D2B5] after:transition-transform after:duration-300 [@media(hover:hover)]:hover:after:scale-x-100">
                   How It Works
                 </a>
               </li>
               <li>
-                <a href="#specs" className="inline-flex items-center min-h-[36px] text-cream-beige-light/85 hover:text-cream-beige transition-colors">
+                <a href="#specs" className="relative inline-flex items-center min-h-[36px] text-cream-beige-light/85 [@media(hover:hover)]:hover:text-cream-beige transition-colors duration-300 after:content-[''] after:absolute after:bottom-1 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-[#E8D2B5] after:transition-transform after:duration-300 [@media(hover:hover)]:hover:after:scale-x-100">
                   Woodcraft &amp; Hardware Specs
                 </a>
               </li>
               <li>
-                <a href="#trial" className="inline-flex items-center min-h-[36px] text-cream-beige font-semibold hover:underline">
+                <a href="#trial" className="relative inline-flex items-center min-h-[36px] text-cream-beige font-semibold after:content-[''] after:absolute after:bottom-1 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-[#E8D2B5] after:transition-transform after:duration-300 [@media(hover:hover)]:hover:after:scale-x-100">
                   Free 2–4 Day Venue Trial
                 </a>
               </li>

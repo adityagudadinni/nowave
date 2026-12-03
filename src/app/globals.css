@@ -20,13 +20,14 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     background-color: #F4E9DA;
     color: #230807;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::selection {
@@ -47,9 +48,12 @@
 .glass-panel-hover {
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.glass-panel-hover:hover {
-  border-color: #590907;
-  box-shadow: 0 16px 34px -12px rgba(89, 9, 7, 0.16), 0 0 0 1px rgba(89, 9, 7, 0.15);
+@media (hover: hover) and (pointer: fine) {
+  .glass-panel-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(89, 9, 7, 0.4);
+    box-shadow: 0 14px 30px -10px rgba(89, 9, 7, 0.14);
+  }
 }
 
 /* Rich Deep Burgundy gradient surface */

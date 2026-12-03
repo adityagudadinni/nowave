@@ -37,7 +37,7 @@ export default function FloatingWhatsApp() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with NoWave on WhatsApp"
-        className="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#1F6E43] hover:bg-[#185735] text-white shadow-[0_10px_25px_rgba(31,110,67,0.38)] active:scale-95 transition-all duration-200 border-2 border-cream-beige-light"
+        className="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#1F6E43] [@media(hover:hover)]:hover:bg-[#185735] [@media(hover:hover)]:hover:-translate-y-0.5 text-white shadow-[0_10px_25px_rgba(31,110,67,0.38)] active:scale-95 transition-all duration-300 border-2 border-cream-beige-light"
       >
         {/* Subtle breathing ripple */}
         <span className="absolute -inset-1 rounded-full bg-[#1F6E43]/30 animate-ping -z-10" />

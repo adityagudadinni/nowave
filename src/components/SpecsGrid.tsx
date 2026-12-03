@@ -42,9 +42,9 @@ export default function SpecsGrid() {
   ];
 
   return (
-    <section id="specs" className="py-24 relative bg-cream-beige-light">
+    <section id="specs" className="py-16 sm:py-24 relative bg-cream-beige-light">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <MotionReveal className="text-center max-w-3xl mx-auto mb-16">
+        <MotionReveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-grey-mist border border-sage-grey text-sage-grey-text text-xs font-semibold tracking-wider uppercase mb-4">
             <Award className="w-3.5 h-3.5 text-burgundy" />
             <span>Industrial Design &amp; Engineering</span>
@@ -64,12 +64,12 @@ export default function SpecsGrid() {
               <MotionReveal
                 key={idx}
                 delay={idx * 0.05}
-                className="glass-panel glass-panel-hover rounded-2xl p-7 flex flex-col justify-between border border-border-editorial group h-full"
+                className="glass-panel glass-panel-hover rounded-2xl p-6 sm:p-7 flex flex-col justify-between border border-border-editorial group h-full"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-xl bg-sage-grey-mist border border-sage-grey flex items-center justify-center text-burgundy group-hover:bg-burgundy group-hover:text-cream-beige-light group-hover:border-burgundy transition-all">
-                      <Icon className="w-6 h-6" />
+                    <div className="w-12 h-12 rounded-xl bg-sage-grey-mist border border-sage-grey flex items-center justify-center text-burgundy [@media(hover:hover)]:group-hover:bg-burgundy [@media(hover:hover)]:group-hover:text-cream-beige-light [@media(hover:hover)]:group-hover:border-burgundy transition-all duration-300">
+                      <Icon className="w-6 h-6 [@media(hover:hover)]:group-hover:scale-110 transition-transform duration-300" />
                     </div>
                     <span className="text-[10px] font-mono uppercase tracking-wider text-burgundy bg-cream-beige/70 px-2.5 py-1 rounded-md border border-border-editorial font-semibold">
                       {item.badge}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   motion,
@@ -57,6 +57,13 @@ export default function HeroShowcase() {
 
   const [isAlertPreview, setIsAlertPreview] = useState(false);
   const [activeDetail, setActiveDetail] = useState<DetailId>("acrylic");
+  const [canHover, setCanHover] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.matchMedia) {
+      setCanHover(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+    }
+  }, []);
 
   // Scroll-linked parallax for oversized background watermark & diagonal slash
   const { scrollYProgress } = useScroll({
@@ -109,7 +116,7 @@ export default function HeroShowcase() {
   return (
     <section
       ref={sectionRef}
-      className="relative pt-24 pb-16 sm:pt-32 sm:pb-24 overflow-hidden bg-gradient-to-br from-cream-beige-light via-cream-beige/70 to-sage-grey-mist"
+      className="relative pt-24 pb-14 sm:pt-32 sm:pb-24 overflow-x-clip overflow-y-hidden bg-gradient-to-br from-cream-beige-light via-cream-beige/70 to-sage-grey-mist"
     >
       {/* Editorial Split Surface Accent (Muted Sage Grey right backdrop) */}
       <div
@@ -146,9 +153,9 @@ export default function HeroShowcase() {
 
       {/* Main 3-Column Editorial Flagship Grid (Layer Z-20) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center min-h-[540px] sm:min-h-[600px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center min-h-[520px] sm:min-h-[600px]">
           {/* LEFT EDITORIAL COLUMN */}
-          <div className="lg:col-span-4 space-y-5 sm:space-y-6 text-center lg:text-left">
+          <div className="lg:col-span-4 space-y-4 sm:space-y-6 text-center lg:text-left">
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -156,7 +163,7 @@ export default function HeroShowcase() {
               className="inline-flex items-center gap-3 justify-center lg:justify-start"
             >
               <span className="h-px w-8 bg-burgundy hidden sm:inline-block" />
-              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-burgundy font-bold bg-cream-beige-light/90 px-3 py-1 rounded-full border border-border-editorial">
+              <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] sm:tracking-[0.22em] text-burgundy font-bold bg-cream-beige-light/90 px-3 py-1 rounded-full border border-border-editorial">
                 Cordless Hospitality / Bengaluru
               </span>
             </motion.div>
@@ -165,7 +172,7 @@ export default function HeroShowcase() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={enterTransition(0.08)}
-              className="font-serif font-black uppercase tracking-tight leading-[0.94] text-5xl sm:text-6xl xl:text-[4.5rem]"
+              className="font-serif font-black uppercase tracking-tight leading-[0.94] text-4xl sm:text-6xl lg:text-7xl"
             >
               <span className="block text-burgundy">NO WAVE</span>
               <span className="block text-burgundy-ink italic font-semibold mt-1">
@@ -177,7 +184,7 @@ export default function HeroShowcase() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={enterTransition(0.16)}
-              className="text-xs sm:text-sm font-mono uppercase tracking-[0.16em] text-burgundy-ink/90 leading-relaxed max-w-xs mx-auto lg:mx-0 bg-cream-beige-light/85 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none px-4 py-2.5 lg:p-0 rounded-xl border border-border-editorial/60 lg:border-0"
+              className="text-xs sm:text-sm font-mono uppercase tracking-[0.14em] sm:tracking-[0.16em] text-burgundy-ink/90 leading-relaxed max-w-[280px] sm:max-w-xs mx-auto lg:mx-0 bg-cream-beige-light/85 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none px-4 py-2.5 lg:p-0 rounded-xl border border-border-editorial/60 lg:border-0"
             >
               Zero Shouting.
               <br />
@@ -190,22 +197,22 @@ export default function HeroShowcase() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={enterTransition(0.24)}
-              className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center lg:items-start gap-3 pt-1"
+              className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center lg:items-start gap-3 pt-1 max-w-xs sm:max-w-none mx-auto lg:mx-0"
             >
               <motion.a
                 href="#trial"
-                whileHover={prefersReducedMotion ? undefined : { scale: 1.02, y: -2 }}
+                whileHover={canHover && !prefersReducedMotion ? { scale: 1.02, y: -2 } : undefined}
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                 transition={{ type: "spring", stiffness: 280, damping: 20 }}
-                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-burgundy hover:bg-burgundy-hover text-cream-beige font-bold text-xs uppercase tracking-[0.16em] shadow-glowBurgundy transition-colors"
+                className="group w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-burgundy [@media(hover:hover)]:hover:bg-burgundy-hover text-cream-beige font-bold text-xs uppercase tracking-[0.16em] shadow-glowBurgundy [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-lg transition-all duration-300"
               >
                 <span>Book Free Trial</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 [@media(hover:hover)]:group-hover:translate-x-1 transition-transform duration-300" />
               </motion.a>
 
               <a
                 href="#how-it-works"
-                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-cream-beige-light/90 hover:bg-white text-burgundy-ink font-semibold text-xs uppercase tracking-[0.14em] border border-border-editorial transition-colors"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-cream-beige-light/90 [@media(hover:hover)]:hover:bg-white text-burgundy-ink font-semibold text-xs uppercase tracking-[0.14em] border border-border-editorial [@media(hover:hover)]:hover:border-[#590907]/40 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-md transition-all duration-300"
               >
                 <span>How It Works</span>
               </a>
@@ -221,8 +228,19 @@ export default function HeroShowcase() {
             animate={{ opacity: 1, scale: 1 }}
             transition={enterTransition(0.14)}
             style={{ perspective: 1100 }}
-            className="lg:col-span-5 flex flex-col items-center justify-center relative py-6 sm:py-10"
+            className="lg:col-span-5 group/stage w-full max-w-[240px] sm:max-w-[320px] lg:max-w-none mx-auto my-6 lg:my-0 flex flex-col items-center justify-center relative py-6 sm:py-10"
           >
+            {/* Soft warm radial glow behind lamp that intensifies on desktop hover */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute w-56 h-56 sm:w-72 sm:h-72 rounded-full blur-[65px] opacity-60 [@media(hover:hover)]:group-hover/stage:opacity-100 [@media(hover:hover)]:group-hover/stage:scale-110 transition-all duration-500"
+              style={{
+                background: isAlertPreview
+                  ? "rgba(220, 38, 38, 0.32)"
+                  : "rgba(232, 210, 181, 0.85)",
+              }}
+            />
+
             <motion.div
               style={
                 prefersReducedMotion
@@ -274,7 +292,7 @@ export default function HeroShowcase() {
                   duration: 5.5,
                   ease: "easeInOut",
                 }}
-                className="w-44 sm:w-56 h-7 rounded-full bg-burgundy-ink/40 blur-xl mt-6 pointer-events-none"
+                className="w-40 sm:w-56 h-7 rounded-full bg-burgundy-ink/40 blur-xl mt-6 pointer-events-none"
               />
             </motion.div>
 
@@ -286,10 +304,10 @@ export default function HeroShowcase() {
                 setIsAlertPreview(next);
                 setActiveDetail(next ? "alert" : "acrylic");
               }}
-              className="mt-4 inline-flex items-center gap-2 min-h-[38px] px-4 py-1.5 rounded-full bg-cream-beige-light/95 hover:bg-white border border-border-editorial text-[11px] font-semibold uppercase tracking-[0.14em] text-burgundy-ink shadow-sm transition-colors"
+              className="mt-4 inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-cream-beige-light/95 [@media(hover:hover)]:hover:bg-white border border-border-editorial [@media(hover:hover)]:hover:border-[#590907]/40 text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-burgundy-ink shadow-sm [@media(hover:hover)]:hover:shadow-md transition-all duration-300"
             >
               <RotateCcw
-                className={`w-3.5 h-3.5 text-burgundy transition-transform duration-500 ${
+                className={`w-3.5 h-3.5 text-burgundy transition-transform duration-500 shrink-0 ${
                   isAlertPreview ? "rotate-180" : ""
                 }`}
               />
@@ -304,7 +322,7 @@ export default function HeroShowcase() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={enterTransition(0.22)}
-            className="lg:col-span-3 flex flex-col items-center lg:items-end space-y-4"
+            className="lg:col-span-3 flex flex-col items-center lg:items-end space-y-3.5 sm:space-y-4 w-full"
           >
             {/* Top micro-copy block */}
             <div className="text-center lg:text-right space-y-1">
@@ -316,20 +334,23 @@ export default function HeroShowcase() {
               </div>
             </div>
 
-            {/* 3 Crisp Square Detail Cards (Horizontal row on mobile, vertical stack on lg) */}
-            <div className="grid grid-cols-3 lg:grid-cols-1 gap-2.5 sm:gap-3 w-full max-w-md lg:max-w-[240px]">
+            {/* 3 Crisp Square Detail Cards (3-col horizontal row on mobile, vertical stack on lg) */}
+            <div className="grid grid-cols-3 lg:grid-cols-1 gap-2 sm:gap-3 w-full max-w-md lg:max-w-[240px]">
               {CRAFT_DETAILS.map((item) => {
                 const selected = activeDetail === item.id;
                 return (
-                  <button
+                  <motion.button
                     key={item.id}
                     type="button"
+                    whileHover={canHover && !prefersReducedMotion ? { y: -4, scale: 1.02 } : undefined}
+                    whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+                    transition={{ type: "spring", stiffness: 260, damping: 20 }}
                     onMouseEnter={() => handleDetailSelect(item.id)}
                     onClick={() => handleDetailSelect(item.id)}
-                    className={`group text-left rounded-2xl p-2 sm:p-2.5 border transition-all flex flex-col lg:flex-row items-center gap-2.5 min-h-[44px] ${
+                    className={`group text-left rounded-2xl p-1.5 sm:p-2.5 border transition-all duration-300 flex flex-col lg:flex-row items-center gap-2 sm:gap-2.5 min-h-[44px] [@media(hover:hover)]:hover:border-[#590907] [@media(hover:hover)]:hover:shadow-lg ${
                       selected
-                        ? "bg-cream-beige-light border-burgundy shadow-editorialCard"
-                        : "bg-cream-beige-light/85 border-border-editorial hover:border-burgundy/50"
+                        ? "bg-cream-beige-light border-[#590907] shadow-editorialCard"
+                        : "bg-cream-beige-light/85 border-border-editorial"
                     }`}
                   >
                     <div className="relative w-full aspect-square lg:w-14 lg:h-14 rounded-xl overflow-hidden shrink-0 border border-border-editorial bg-burgundy-ink">
@@ -338,14 +359,14 @@ export default function HeroShowcase() {
                         alt={item.title}
                         width={160}
                         height={160}
-                        className={`w-full h-full ${item.cropClass} group-hover:scale-[1.32] transition-transform duration-500`}
+                        className={`w-full h-full ${item.cropClass} [@media(hover:hover)]:group-hover:scale-[1.32] transition-transform duration-500`}
                       />
                       <span className="absolute top-1 left-1 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-burgundy-ink/80 text-cream-beige-light">
                         {item.code}
                       </span>
                     </div>
 
-                    <div className="min-w-0 text-center lg:text-left">
+                    <div className="min-w-0 text-center lg:text-left px-0.5">
                       <div className="text-[10px] font-serif font-bold text-burgundy-ink leading-tight sm:hidden">
                         {item.shortTitle}
                       </div>
@@ -356,7 +377,7 @@ export default function HeroShowcase() {
                         {item.caption}
                       </div>
                     </div>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>

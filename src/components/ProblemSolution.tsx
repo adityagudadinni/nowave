@@ -3,10 +3,10 @@ import { MotionReveal } from "./MotionReveal";
 
 export default function ProblemSolution() {
   return (
-    <section id="how-it-works" className="py-24 relative border-t border-border-editorial bg-cream-beige/75">
+    <section id="how-it-works" className="py-16 sm:py-24 relative border-t border-border-editorial bg-cream-beige/75">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <MotionReveal className="text-center max-w-3xl mx-auto mb-20">
+        <MotionReveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-20">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-grey-mist border border-sage-grey text-sage-grey-text text-xs font-semibold tracking-wider uppercase mb-4">
             <VolumeX className="w-3.5 h-3.5 text-burgundy" />
             <span>The Silent Service Revolution</span>
@@ -20,11 +20,11 @@ export default function ProblemSolution() {
         </MotionReveal>
 
         {/* 2-Column Comparison: The Old Way vs The NoWave Way */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-16 sm:mb-24">
           {/* Old Way */}
-          <MotionReveal delay={0.05} className="rounded-3xl p-8 bg-cream-beige-light/95 border border-border-editorial shadow-editorialCard relative">
+          <MotionReveal delay={0.05} className="group rounded-3xl p-6 sm:p-8 bg-cream-beige-light/95 border border-border-editorial shadow-editorialCard relative transition-all duration-300 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[#590907]/40 [@media(hover:hover)]:hover:shadow-[0_14px_30px_-10px_rgba(89,9,7,0.14)]">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-sage-grey-mist border border-sage-grey flex items-center justify-center text-burgundy">
+              <div className="w-10 h-10 rounded-xl bg-sage-grey-mist border border-sage-grey flex items-center justify-center text-burgundy [@media(hover:hover)]:group-hover:scale-110 transition-transform duration-300">
                 <XCircle className="w-5 h-5" />
               </div>
               <div>
@@ -50,9 +50,9 @@ export default function ProblemSolution() {
           </MotionReveal>
 
           {/* NoWave Way — Deep Burgundy Feature Card */}
-          <MotionReveal delay={0.12} className="rounded-3xl p-8 wood-accent-gradient border border-burgundy text-cream-beige-light relative shadow-glowBurgundy">
+          <MotionReveal delay={0.12} className="group rounded-3xl p-6 sm:p-8 wood-accent-gradient border border-burgundy text-cream-beige-light relative shadow-glowBurgundy transition-all duration-300 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_18px_36px_-10px_rgba(89,9,7,0.38)]">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-cream-beige/15 border border-cream-beige/40 flex items-center justify-center text-cream-beige">
+              <div className="w-10 h-10 rounded-xl bg-cream-beige/15 border border-cream-beige/40 flex items-center justify-center text-cream-beige [@media(hover:hover)]:group-hover:scale-110 transition-transform duration-300">
                 <CheckCircle className="w-5 h-5" />
               </div>
               <div>
@@ -86,9 +86,9 @@ export default function ProblemSolution() {
             </h3>
           </MotionReveal>
 
-          <MotionReveal delay={0.08} className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+          <MotionReveal delay={0.08} className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 relative">
             {/* Step 1 */}
-            <div className="rounded-2xl p-8 bg-sage-grey-mist/90 border border-sage-grey relative flex flex-col justify-between shadow-editorialCard">
+            <div className="rounded-2xl p-6 sm:p-8 bg-sage-grey-mist/90 border border-sage-grey relative flex flex-col justify-between shadow-editorialCard transition-all duration-300 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[#590907]/40 [@media(hover:hover)]:hover:shadow-[0_14px_30px_-10px_rgba(89,9,7,0.14)]">
               <div>
                 <span className="font-serif text-5xl font-black text-sage-grey-dark/50 block mb-4">
                   01
@@ -106,7 +106,7 @@ export default function ProblemSolution() {
             </div>
 
             {/* Step 2 */}
-            <div className="rounded-2xl p-8 bg-cream-beige-light border-2 border-burgundy/65 relative flex flex-col justify-between shadow-glowBurgundy">
+            <div className="rounded-2xl p-6 sm:p-8 bg-cream-beige-light border-2 border-burgundy/65 relative flex flex-col justify-between shadow-glowBurgundy transition-all duration-300 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[#590907] [@media(hover:hover)]:hover:shadow-[0_14px_30px_-10px_rgba(89,9,7,0.18)]">
               <div>
                 <span className="font-serif text-5xl font-black text-burgundy/80 block mb-4">
                   02
@@ -125,7 +125,7 @@ export default function ProblemSolution() {
             </div>
 
             {/* Step 3 */}
-            <div className="rounded-2xl p-8 bg-sage-grey-mist/90 border border-sage-grey relative flex flex-col justify-between shadow-editorialCard">
+            <div className="rounded-2xl p-6 sm:p-8 bg-sage-grey-mist/90 border border-sage-grey relative flex flex-col justify-between shadow-editorialCard transition-all duration-300 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[#590907]/40 [@media(hover:hover)]:hover:shadow-[0_14px_30px_-10px_rgba(89,9,7,0.14)]">
               <div>
                 <span className="font-serif text-5xl font-black text-sage-grey-dark/50 block mb-4">
                   03

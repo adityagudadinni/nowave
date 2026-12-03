@@ -124,7 +124,7 @@ Looking forward to hearing from you.`;
   };
 
   return (
-    <section id="trial" className="py-24 relative overflow-hidden bg-cream-beige/55">
+    <section id="trial" className="py-16 sm:py-24 relative overflow-x-clip bg-cream-beige/55">
       {/* Background ambient accents */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-sage-grey/20 rounded-full blur-[140px] pointer-events-none" />
 
@@ -142,28 +142,28 @@ Looking forward to hearing from you.`;
           </p>
 
           {/* Direct WhatsApp Quick-Booking Button */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-6 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 max-w-sm sm:max-w-none mx-auto">
             <a
               href={getWhatsAppLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 min-h-[44px] px-6 py-3 rounded-full bg-[#1F6E43] hover:bg-[#185735] text-white text-sm font-semibold transition-all shadow-sm active:scale-95"
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[44px] px-6 py-3 rounded-full bg-[#1F6E43] [@media(hover:hover)]:hover:bg-[#185735] text-white text-sm font-semibold transition-all duration-300 shadow-sm [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-lg active:scale-95"
             >
-              <WhatsAppIcon className="w-4 h-4 text-white" />
+              <WhatsAppIcon className="w-4 h-4 text-white [@media(hover:hover)]:group-hover:scale-110 transition-transform duration-300" />
               <span>Book via WhatsApp</span>
             </a>
 
             <a
               href={`mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent("Inquiry regarding Free 2–4 Day Trial for Cafe")}`}
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-full bg-cream-beige-light hover:bg-white text-burgundy-ink border border-border-editorial text-xs font-semibold transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 rounded-full bg-cream-beige-light [@media(hover:hover)]:hover:bg-white text-burgundy-ink border border-border-editorial [@media(hover:hover)]:hover:border-[#590907]/40 text-xs font-semibold transition-all duration-300 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-md"
             >
-              <Mail className="w-3.5 h-3.5 text-burgundy" />
-              <span>Email: {OFFICIAL_EMAIL}</span>
+              <Mail className="w-3.5 h-3.5 text-burgundy shrink-0" />
+              <span className="truncate">Email: {OFFICIAL_EMAIL}</span>
             </a>
           </div>
         </MotionReveal>
 
-        <MotionReveal delay={0.08} className="glass-panel rounded-3xl p-6 sm:p-12 border border-border-editorial shadow-editorialCard relative">
+        <MotionReveal delay={0.08} className="glass-panel rounded-3xl p-5 sm:p-12 border border-border-editorial shadow-editorialCard relative">
           {successData ? (
             <div className="text-center py-10 space-y-6">
               <div className="w-20 h-20 mx-auto rounded-full bg-sage-grey-mist border-2 border-sage-grey-dark flex items-center justify-center text-burgundy shadow-sm animate-bounce">
@@ -423,14 +423,14 @@ Looking forward to hearing from you.`;
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full min-h-[52px] py-4 px-6 rounded-2xl bg-burgundy hover:bg-burgundy-hover text-cream-beige-light font-bold text-base tracking-wide shadow-glowBurgundy active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="group w-full min-h-[52px] py-4 px-6 rounded-2xl bg-burgundy [@media(hover:hover)]:hover:bg-burgundy-hover text-cream-beige-light font-bold text-base tracking-wide shadow-glowBurgundy [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-lg active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {loading ? (
                   <span>Securing Your Pilot Booking...</span>
                 ) : (
                   <>
                     <span>Confirm Free 2–4 Day Venue Pilot</span>
-                    <Send className="w-4 h-4" />
+                    <Send className="w-4 h-4 [@media(hover:hover)]:group-hover:translate-x-1 transition-transform duration-300" />
                   </>
                 )}
               </button>

@@ -11,7 +11,7 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-cream-beige-light text-burgundy-ink selection:bg-burgundy selection:text-cream-beige-light relative overflow-x-hidden">
+    <main className="min-h-screen bg-cream-beige-light text-burgundy-ink selection:bg-burgundy selection:text-cream-beige-light relative overflow-x-clip">
       <Navbar />
 
       {/* Floating WhatsApp Quick Action Button */}

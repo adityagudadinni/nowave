@@ -89,7 +89,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${sans.variable} ${serif.variable} font-sans antialiased bg-cream-beige-light text-burgundy-ink selection:bg-burgundy selection:text-cream-beige-light overflow-x-hidden min-h-screen`}>
+      <body className={`${sans.variable} ${serif.variable} font-sans antialiased bg-cream-beige-light text-burgundy-ink selection:bg-burgundy selection:text-cream-beige-light overflow-x-clip min-h-screen`}>
         {children}
       </body>
     </html>

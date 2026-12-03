@@ -55,7 +55,7 @@ export default function RoiCalculator() {
                   className="w-full h-2 bg-cream-beige rounded-lg appearance-none cursor-pointer accent-burgundy"
                 />
                 <div className="flex justify-between text-[11px] text-burgundy-caption mt-1">
-                  <span>10 (Boutique Café)</span>
+                  <span>10 (Boutique Cafe)</span>
                   <span>50 (Microbrewery)</span>
                   <span>100 (Multi-tier Venue)</span>
                 </div>

@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, MapPin, Mail, ShieldCheck } from "lucide-react";
 import { InstagramIcon, INSTAGRAM_URL } from "./InstagramBanner";
-import { getWhatsAppLink } from "./FloatingWhatsApp";
 
 export const OFFICIAL_EMAIL = "nowave07.in@gmail.com";
 
@@ -34,11 +33,11 @@ export default function Footer() {
             </div>
 
             <p className="text-sm text-cream-beige-light/85 max-w-sm leading-relaxed">
-              Engineered in Bengaluru. Wireless, invertible lathe-turned Channapatna wooden table lamps designed for premier specialty cafés, craft microbreweries, and boutique bistros.
+              Engineered in Bengaluru. Wireless, invertible lathe-turned Channapatna wooden table lamps designed for premier specialty cafes, craft microbreweries, and boutique bistros.
             </p>
             <div className="flex items-center gap-2 text-xs text-cream-beige/80">
               <MapPin className="w-3.5 h-3.5 text-sage-grey shrink-0" />
-              <span>Bengaluru Hardware Innovation District, Karnataka, India</span>
+              <span>Bengaluru, Karnataka, India</span>
             </div>
           </div>
 
@@ -51,11 +50,6 @@ export default function Footer() {
               <li>
                 <a href="#how-it-works" className="inline-flex items-center min-h-[36px] text-cream-beige-light/85 hover:text-cream-beige transition-colors">
                   How It Works
-                </a>
-              </li>
-              <li>
-                <a href="#interactive-lamp" className="inline-flex items-center min-h-[36px] text-cream-beige-light/85 hover:text-cream-beige transition-colors">
-                  Try 180° Simulator
                 </a>
               </li>
               <li>
@@ -77,19 +71,9 @@ export default function Footer() {
               Direct Contact &amp; Social
             </h4>
             <p className="text-sm text-cream-beige-light/85">
-              Book a free trial for your café or coordinate delivery across Bengaluru:
+              Book a free trial for your cafe or coordinate delivery across Bengaluru:
             </p>
             <div className="space-y-1 text-sm pt-1">
-              <a
-                href={getWhatsAppLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 min-h-[36px] text-cream-beige hover:text-white transition-colors font-semibold"
-              >
-                <span>WhatsApp: +91 9008103547</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-
               <a
                 href={`mailto:${OFFICIAL_EMAIL}`}
                 className="flex items-center gap-2 min-h-[36px] text-cream-beige-light hover:text-cream-beige transition-colors"

@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { MotionReveal } from "./MotionReveal";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/no_wave.in/";
 
@@ -25,7 +26,7 @@ export default function InstagramBanner() {
   return (
     <section className="py-12 relative border-y border-sage-grey bg-sage-grey-mist">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 glass-panel rounded-3xl p-6 sm:p-8 border border-border-editorial">
+        <MotionReveal className="flex flex-col md:flex-row items-center justify-between gap-6 glass-panel rounded-3xl p-6 sm:p-8 border border-border-editorial">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl wood-accent-gradient flex items-center justify-center text-cream-beige-light shadow-md shrink-0 border border-burgundy">
               <InstagramIcon className="w-6 h-6 text-cream-beige" />
@@ -35,10 +36,10 @@ export default function InstagramBanner() {
                 Follow The Hospitality Movement
               </div>
               <h3 className="text-lg sm:text-xl font-serif font-bold text-burgundy-ink">
-                See NoWave in action on Bengaluru café tables — Follow @no_wave.in
+                See NoWave in action on Bengaluru cafe tables — Follow @no_wave.in
               </h3>
               <p className="text-xs sm:text-sm text-burgundy-caption mt-0.5">
-                Real customer reactions, live café installations in Indiranagar &amp; Koramangala, and woodcraft reels.
+                Real customer reactions, live cafe installations in Indiranagar &amp; Koramangala, and woodcraft reels.
               </p>
             </div>
           </div>
@@ -53,7 +54,7 @@ export default function InstagramBanner() {
             <span>Visit @no_wave.in</span>
             <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </a>
-        </div>
+        </MotionReveal>
       </div>
     </section>
   );

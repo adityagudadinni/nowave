@@ -1,27 +1,28 @@
 import { XCircle, CheckCircle, VolumeX } from "lucide-react";
+import { MotionReveal } from "./MotionReveal";
 
 export default function ProblemSolution() {
   return (
     <section id="how-it-works" className="py-24 relative border-t border-border-editorial bg-cream-beige/75">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-20">
+        <MotionReveal className="text-center max-w-3xl mx-auto mb-20">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-grey-mist border border-sage-grey text-sage-grey-text text-xs font-semibold tracking-wider uppercase mb-4">
             <VolumeX className="w-3.5 h-3.5 text-burgundy" />
             <span>The Silent Service Revolution</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-serif font-bold text-burgundy-ink tracking-tight">
-            Hand-Waving in Loud Cafés Loses Orders.
+            Hand-Waving in Loud Cafes Loses Orders.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-burgundy-ink/90">
             Whether it&apos;s an ambient microbrewery playlist or a crowded weekend brunch terrace, guests hate shouting or awkwardly waving hands in the air.
           </p>
-        </div>
+        </MotionReveal>
 
         {/* 2-Column Comparison: The Old Way vs The NoWave Way */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
           {/* Old Way */}
-          <div className="rounded-3xl p-8 bg-cream-beige-light/95 border border-border-editorial shadow-editorialCard relative">
+          <MotionReveal delay={0.05} className="rounded-3xl p-8 bg-cream-beige-light/95 border border-border-editorial shadow-editorialCard relative">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 rounded-xl bg-sage-grey-mist border border-sage-grey flex items-center justify-center text-burgundy">
                 <XCircle className="w-5 h-5" />
@@ -46,10 +47,10 @@ export default function ProblemSolution() {
                 <span><strong className="text-burgundy-ink">App Fatigue:</strong> Clunky QR code apps with slow Wi-Fi logins irritate guests and kill casual dining intimacy.</span>
               </li>
             </ul>
-          </div>
+          </MotionReveal>
 
           {/* NoWave Way — Deep Burgundy Feature Card */}
-          <div className="rounded-3xl p-8 wood-accent-gradient border border-burgundy text-cream-beige-light relative shadow-glowBurgundy">
+          <MotionReveal delay={0.12} className="rounded-3xl p-8 wood-accent-gradient border border-burgundy text-cream-beige-light relative shadow-glowBurgundy">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 rounded-xl bg-cream-beige/15 border border-cream-beige/40 flex items-center justify-center text-cream-beige">
                 <CheckCircle className="w-5 h-5" />
@@ -74,18 +75,18 @@ export default function ProblemSolution() {
                 <span><strong className="text-white">Zero Tech Friction:</strong> No Wi-Fi required, no app to install, zero wiring. 100% wireless tactile elegance.</span>
               </li>
             </ul>
-          </div>
+          </MotionReveal>
         </div>
 
         {/* 3-Step "How It Works" Flow */}
         <div className="mt-16">
-          <div className="text-center mb-12">
+          <MotionReveal className="text-center mb-12">
             <h3 className="text-2xl sm:text-3xl font-serif font-bold text-burgundy-ink">
               How NoWave Works in 3 Simple Steps
             </h3>
-          </div>
+          </MotionReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+          <MotionReveal delay={0.08} className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
             {/* Step 1 */}
             <div className="rounded-2xl p-8 bg-sage-grey-mist/90 border border-sage-grey relative flex flex-col justify-between shadow-editorialCard">
               <div>
@@ -140,7 +141,7 @@ export default function ProblemSolution() {
                 Result: 15% Faster Table Turnover
               </div>
             </div>
-          </div>
+          </MotionReveal>
         </div>
       </div>
     </section>

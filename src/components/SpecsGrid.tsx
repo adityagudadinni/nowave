@@ -1,4 +1,5 @@
 import { Zap, WifiOff, BatteryCharging, Sparkles, Layers, Award, Droplets } from "lucide-react";
+import { MotionReveal } from "./MotionReveal";
 
 export default function SpecsGrid() {
   const specs = [
@@ -23,7 +24,7 @@ export default function SpecsGrid() {
     {
       icon: Sparkles,
       title: "Custom Venue Laser Engraving",
-      desc: "Each lamp is precision laser-engraved with your café or pub logo and table number on the center milky diffuser.",
+      desc: "Each lamp is precision laser-engraved with your cafe or pub logo and table number on the center milky diffuser.",
       badge: "Bespoke Branding",
     },
     {
@@ -43,7 +44,7 @@ export default function SpecsGrid() {
   return (
     <section id="specs" className="py-24 relative bg-cream-beige-light">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <MotionReveal className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-grey-mist border border-sage-grey text-sage-grey-text text-xs font-semibold tracking-wider uppercase mb-4">
             <Award className="w-3.5 h-3.5 text-burgundy" />
             <span>Industrial Design &amp; Engineering</span>
@@ -54,15 +55,16 @@ export default function SpecsGrid() {
           <p className="mt-4 text-base sm:text-lg text-burgundy-ink/90">
             Designed and assembled in Bengaluru. Built to delight guests, streamline waitstaff, and withstand thousands of nightly table shifts.
           </p>
-        </div>
+        </MotionReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {specs.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <div
+              <MotionReveal
                 key={idx}
-                className="glass-panel glass-panel-hover rounded-2xl p-7 flex flex-col justify-between border border-border-editorial group"
+                delay={idx * 0.05}
+                className="glass-panel glass-panel-hover rounded-2xl p-7 flex flex-col justify-between border border-border-editorial group h-full"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
@@ -80,7 +82,7 @@ export default function SpecsGrid() {
                     {item.desc}
                   </p>
                 </div>
-              </div>
+              </MotionReveal>
             );
           })}
         </div>

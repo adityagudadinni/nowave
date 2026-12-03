@@ -37,11 +37,11 @@ export function generateMetadata(): Metadata {
     keywords: [
       "NoWave",
       "hospitality hardware",
-      "Bengaluru café lamps",
+      "Bengaluru cafe lamps",
       "table service lamps",
       "wireless restaurant lamp",
       "restaurant table turnover",
-      "Indiranagar cafés",
+      "Indiranagar cafes",
       "Koramangala microbreweries",
       "smart table lamp",
     ],

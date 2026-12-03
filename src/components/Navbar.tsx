@@ -44,12 +44,6 @@ export default function Navbar() {
               How It Works
             </a>
             <a
-              href="#interactive-lamp"
-              className="hover:text-burgundy transition-colors py-2"
-            >
-              Try 180° Simulator
-            </a>
-            <a
               href="#specs"
               className="hover:text-burgundy transition-colors py-2"
             >
@@ -125,14 +119,6 @@ export default function Navbar() {
               className="hover:text-burgundy min-h-[44px] py-2.5 flex items-center justify-between border-b border-border-editorial"
             >
               <span>How It Works</span>
-              <ArrowRight className="w-4 h-4 text-burgundy" />
-            </a>
-            <a
-              href="#interactive-lamp"
-              onClick={() => setMobileMenuOpen(false)}
-              className="hover:text-burgundy min-h-[44px] py-2.5 flex items-center justify-between border-b border-border-editorial"
-            >
-              <span>Try 180° Simulator</span>
               <ArrowRight className="w-4 h-4 text-burgundy" />
             </a>
             <a

@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Send, CheckCircle2, AlertCircle, MapPin, ShieldCheck, MessageCircle, Mail } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle, MapPin, ShieldCheck, Mail } from "lucide-react";
 import confetti from "canvas-confetti";
-import { WHATSAPP_NUMBER, getWhatsAppLink } from "./FloatingWhatsApp";
+import { WHATSAPP_NUMBER, getWhatsAppLink, WhatsAppIcon } from "./FloatingWhatsApp";
 import { OFFICIAL_EMAIL } from "./Footer";
+import { MotionReveal } from "./MotionReveal";
 
 export default function TrialBookingForm() {
   const [formData, setFormData] = useState({
@@ -128,7 +129,7 @@ Looking forward to hearing from you.`;
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-sage-grey/20 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-10">
+        <MotionReveal className="text-center mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-grey-mist border border-sage-grey text-sage-grey-text text-xs font-semibold tracking-wider uppercase mb-4">
             <ShieldCheck className="w-3.5 h-3.5 text-burgundy" />
             <span>Zero-Risk Venue Pilot</span>
@@ -137,7 +138,7 @@ Looking forward to hearing from you.`;
             Claim Your Free 2–4 Day Venue Trial
           </h2>
           <p className="mt-4 text-base sm:text-lg text-burgundy-ink/90 max-w-2xl mx-auto">
-            Experience the difference in your own café, bar, or restaurant in Bengaluru. We courier 10–20 customized wooden demo lamps, place them on your tables, and let your guests test them for a weekend.
+            Experience the difference in your own cafe, bar, or restaurant in Bengaluru. We courier 10–20 customized wooden demo lamps, place them on your tables, and let your guests test them for a weekend.
           </p>
 
           {/* Direct WhatsApp Quick-Booking Button */}
@@ -148,21 +149,21 @@ Looking forward to hearing from you.`;
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 min-h-[44px] px-6 py-3 rounded-full bg-[#1F6E43] hover:bg-[#185735] text-white text-sm font-semibold transition-all shadow-sm active:scale-95"
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>Book via WhatsApp (+91 9008103547)</span>
+              <WhatsAppIcon className="w-4 h-4 text-white" />
+              <span>Book via WhatsApp</span>
             </a>
 
             <a
-              href={`mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent("Inquiry regarding Free 2–4 Day Trial for Café")}`}
+              href={`mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent("Inquiry regarding Free 2–4 Day Trial for Cafe")}`}
               className="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-full bg-cream-beige-light hover:bg-white text-burgundy-ink border border-border-editorial text-xs font-semibold transition-all"
             >
               <Mail className="w-3.5 h-3.5 text-burgundy" />
               <span>Email: {OFFICIAL_EMAIL}</span>
             </a>
           </div>
-        </div>
+        </MotionReveal>
 
-        <div className="glass-panel rounded-3xl p-6 sm:p-12 border border-border-editorial shadow-editorialCard relative">
+        <MotionReveal delay={0.08} className="glass-panel rounded-3xl p-6 sm:p-12 border border-border-editorial shadow-editorialCard relative">
           {successData ? (
             <div className="text-center py-10 space-y-6">
               <div className="w-20 h-20 mx-auto rounded-full bg-sage-grey-mist border-2 border-sage-grey-dark flex items-center justify-center text-burgundy shadow-sm animate-bounce">
@@ -189,8 +190,8 @@ Looking forward to hearing from you.`;
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 min-h-[44px] px-6 py-3.5 rounded-full bg-[#1F6E43] hover:bg-[#185735] text-white font-bold text-sm transition-all shadow-sm active:scale-95"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Send Details on WhatsApp (+91 9008103547)</span>
+                  <WhatsAppIcon className="w-4 h-4 text-white" />
+                  <span>Send Details on WhatsApp</span>
                 </a>
 
                 <a
@@ -248,7 +249,7 @@ Looking forward to hearing from you.`;
                 {/* Venue Name */}
                 <div className="space-y-1.5">
                   <label className="text-xs uppercase tracking-wider text-burgundy-ink font-semibold">
-                    Café / Restaurant / Bar Name <span className="text-burgundy">*</span>
+                    Cafe / Restaurant / Bar Name <span className="text-burgundy">*</span>
                   </label>
                   <input
                     type="text"
@@ -397,7 +398,7 @@ Looking forward to hearing from you.`;
                     <option value="Warm Candlelight">Warm Cream Glow / Candlelight (2200K)</option>
                     <option value="Golden Amber">Warm Amber (Pub / Brewery vibe)</option>
                     <option value="Ocean Bistro">Ocean Bistro (Cool modern)</option>
-                    <option value="Botanical Sage">Muted Sage Mist (Garden café)</option>
+                    <option value="Botanical Sage">Muted Sage Mist (Garden cafe)</option>
                     <option value="Custom Hex / Logo Match">Deep Burgundy / Custom Logo Match</option>
                   </select>
                 </div>
@@ -452,7 +453,7 @@ Looking forward to hearing from you.`;
               </div>
             </form>
           )}
-        </div>
+        </MotionReveal>
       </div>
     </section>
   );
